@@ -1,0 +1,381 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8fdfe222-be52-4432-b754-7bf9f8ee4cb4" name="andry.santoso@ILPJM-ICT-ANSO 2026-12-18 10:18:29" runUser="UNICHEMINDO\andry.santoso" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-18T10:18:29.7213163+07:00" queuing="2026-12-18T10:18:29.7213165+07:00" start="2026-12-18T10:18:28.9886604+07:00" finish="2026-12-18T10:18:31.9816744+07:00" />
+  <TestSettings name="default" id="90e7bda4-4515-45c5-8d31-172b426746af">
+    <Deployment runDeploymentRoot="andry.santoso_ILPJM-ICT-ANSO_2026-12-18_10_18_29" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="912eda49-6278-49e3-af4b-4fce7f575726" testId="a6f1702c-c531-65a4-3890-c58182b501c6" testName="DealerTrack.IntegrationTests.EndToEndFlowTests.Overposting_AndOrderOwnership_AreEnforced_OnDealerRoutes" computerName="ILPJM-ICT-ANSO" duration="00:00:00.3028493" startTime="2026-12-18T10:18:31.1181148+07:00" endTime="2026-12-18T10:18:31.4213867+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="912eda49-6278-49e3-af4b-4fce7f575726" />
+    <UnitTestResult executionId="66b98a0b-dde1-422a-884a-98826633e8fc" testId="a5f1334c-dc79-47ce-6074-bc74cc20d538" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InDevelopment_RequiresValidKeys" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0003312" startTime="2026-12-18T10:18:29.6927175+07:00" endTime="2026-12-18T10:18:29.6927496+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66b98a0b-dde1-422a-884a-98826633e8fc" />
+    <UnitTestResult executionId="801893b0-380c-4d60-a41d-e184bf3fe02f" testId="9b996131-397c-d1f3-1443-bbeaebf09847" testName="DealerTrack.IntegrationTests.EndToEndFlowTests.Unauthenticated_ProtectedRequests_RedirectOr401_AndForbiddenRoleGets403Audit" computerName="ILPJM-ICT-ANSO" duration="00:00:00.1222061" startTime="2026-12-18T10:18:30.9957534+07:00" endTime="2026-12-18T10:18:31.1179808+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="801893b0-380c-4d60-a41d-e184bf3fe02f" />
+    <UnitTestResult executionId="3d40493c-1c1a-4262-811b-59ec237170eb" testId="bef8f8d9-cfc9-46f2-71eb-74252183537e" testName="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.LoadOrCreate_CreatesTwoDistinctValidBase64Keys_AndReusesSameFile" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0338279" startTime="2026-12-18T10:18:29.6052943+07:00" endTime="2026-12-18T10:18:29.6451333+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d40493c-1c1a-4262-811b-59ec237170eb" />
+    <UnitTestResult executionId="817cd5db-b396-4b73-934d-7a0b220c1b17" testId="57c6d41f-63be-8d0a-cf09-f8f13ad86baa" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;localhost.evil.example&quot;, expected: False)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000007" startTime="2026-12-18T10:18:29.6908228+07:00" endTime="2026-12-18T10:18:29.6908434+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="817cd5db-b396-4b73-934d-7a0b220c1b17" />
+    <UnitTestResult executionId="26b184e6-cb15-48ac-9786-954d45f92db3" testId="95048e5e-358e-eb76-f609-3d0beec241dc" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;::1&quot;, expected: True)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0016909" startTime="2026-12-18T10:18:29.6638128+07:00" endTime="2026-12-18T10:18:29.6648780+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26b184e6-cb15-48ac-9786-954d45f92db3" />
+    <UnitTestResult executionId="d074cd5b-6e6f-4fee-88d3-2ed9735b8ca7" testId="4d8213f6-c292-0931-43c0-e4c568b4e0b2" testName="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.EnsureDevelopmentKeys_PreservesExistingConfiguredKey" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0028415" startTime="2026-12-18T10:18:29.6556512+07:00" endTime="2026-12-18T10:18:29.6586921+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d074cd5b-6e6f-4fee-88d3-2ed9735b8ca7" />
+    <UnitTestResult executionId="36dd31e8-b98b-407f-90b1-800d27d3e0c8" testId="162f9535-5c19-8e38-297f-a982b7423d72" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;&quot;, expected: False)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000007" startTime="2026-12-18T10:18:29.6906482+07:00" endTime="2026-12-18T10:18:29.6906692+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36dd31e8-b98b-407f-90b1-800d27d3e0c8" />
+    <UnitTestResult executionId="506a569b-e721-4940-880e-408479d8de21" testId="3a6548ca-a77b-da92-1db1-c1b2a88fc529" testName="DealerTrack.IntegrationTests.EndToEndFlowTests.LoginPage_RendersSecurityHeaders_AndNoInlineScripts" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0385775" startTime="2026-12-18T10:18:31.8812339+07:00" endTime="2026-12-18T10:18:31.9200539+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="506a569b-e721-4940-880e-408479d8de21" />
+    <UnitTestResult executionId="c2ab0acd-201e-460d-8bcf-579662da818d" testId="b12f1013-3f34-591f-2ef4-4286fd7da3e1" testName="DealerTrack.IntegrationTests.EndToEndFlowTests.SimulationOff_Returns404ForAuthRoutes_AndDoesNotRevealSimulation" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0362879" startTime="2026-12-18T10:18:31.8444598+07:00" endTime="2026-12-18T10:18:31.8810516+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2ab0acd-201e-460d-8bcf-579662da818d" />
+    <UnitTestResult executionId="9be28632-f63d-4a9c-8e42-638c80ef89fa" testId="89bdc6da-16f2-9d09-553d-07ca97c3b438" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.LocalRequest_RequiresHttps_AllowedHost_AndLoopbackRemote" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0076591" startTime="2026-12-18T10:18:29.6929379+07:00" endTime="2026-12-18T10:18:29.6929712+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9be28632-f63d-4a9c-8e42-638c80ef89fa" />
+    <UnitTestResult executionId="647e89eb-cb01-49e2-86a2-e4aa8dbd69e7" testId="f5fec781-c154-c8f3-b1ce-93a828374dd9" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.DatabaseAutoInitialize_Disabled_IsAllowedInProduction" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0001174" startTime="2026-12-18T10:18:29.6933201+07:00" endTime="2026-12-18T10:18:29.6933522+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="647e89eb-cb01-49e2-86a2-e4aa8dbd69e7" />
+    <UnitTestResult executionId="8a1d0fbc-a732-4e54-8ae7-9a616ce7b003" testId="613023e9-b95c-79ed-229b-8d9310e00dcd" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;evil.example&quot;, expected: False)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000008" startTime="2026-12-18T10:18:29.6907021+07:00" endTime="2026-12-18T10:18:29.6907298+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a1d0fbc-a732-4e54-8ae7-9a616ce7b003" />
+    <UnitTestResult executionId="07755838-44e8-44e0-944c-6b1b7d1d8af3" testId="5ca859e1-4f6f-082b-c0c3-b1b8fca760e4" testName="DealerTrack.IntegrationTests.EndToEndFlowTests.OtpLogin_InvalidCodeReturns400Generic_AndValidCodeCreatesSessionWithNoStore" computerName="ILPJM-ICT-ANSO" duration="00:00:01.3154461" startTime="2026-12-18T10:18:29.6934839+07:00" endTime="2026-12-18T10:18:30.9941256+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="07755838-44e8-44e0-944c-6b1b7d1d8af3" />
+    <UnitTestResult executionId="608cdec0-b510-46b7-843b-806fb61fe8d3" testId="16999cb5-60f3-1457-c295-e055b7e36ed0" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;192.168.1.10&quot;, expected: False)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000007" startTime="2026-12-18T10:18:29.6909294+07:00" endTime="2026-12-18T10:18:29.6909489+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="608cdec0-b510-46b7-843b-806fb61fe8d3" />
+    <UnitTestResult executionId="806a0128-ec44-4c48-bf00-1c0c5fed4c99" testId="5751c6be-8c69-bcac-4b5a-a2c97c8d6642" testName="DealerTrack.IntegrationTests.EndToEndFlowTests.FullOrderWorkflow_ThroughHttpForAllRoles" computerName="ILPJM-ICT-ANSO" duration="00:00:00.4222675" startTime="2026-12-18T10:18:31.4215227+07:00" endTime="2026-12-18T10:18:31.8443382+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="806a0128-ec44-4c48-bf00-1c0c5fed4c99" />
+    <UnitTestResult executionId="d83ecffa-e65a-4c4f-8ed1-fb2f09891269" testId="b52f69dc-12b1-d791-11c7-fdab65d78f86" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.DatabaseAutoInitialize_InProduction_RejectsStartup" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0003095" startTime="2026-12-18T10:18:29.6930483+07:00" endTime="2026-12-18T10:18:29.6930779+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d83ecffa-e65a-4c4f-8ed1-fb2f09891269" />
+    <UnitTestResult executionId="008cb808-243b-4f65-ad6a-0ff26ffe4161" testId="5aba383c-6c35-2312-6b3f-4ad096243be2" testName="DealerTrack.IntegrationTests.SqlServerIntegrationTests.DisposableTestDatabase_HasExpectedSchemaScriptsApplied" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0010000" startTime="2026-12-18T10:18:29.6613332+07:00" endTime="2026-12-18T10:18:29.6615615+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="008cb808-243b-4f65-ad6a-0ff26ffe4161">
+      <Output>
+        <ErrorInfo>
+          <Message>NOT RUN: set DEALERTRACK_TEST_CONNECTION to an explicitly disposable test database that already has scripts 001-004 applied.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c5e8b35a-ac3c-482c-a5d9-b64958018b58" testId="48cd7b7d-fbb6-e816-f925-d6997d54f883" testName="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.EnsureDevelopmentKeys_InProduction_DoesNotCreateOrConfigureKeys" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0035477" startTime="2026-12-18T10:18:29.6547147+07:00" endTime="2026-12-18T10:18:29.6547710+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5e8b35a-ac3c-482c-a5d9-b64958018b58" />
+    <UnitTestResult executionId="fd1f38b2-26b4-4e13-971d-482efa438358" testId="5303b67b-22b3-6834-575b-b2b03dee0a7f" testName="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.EnsureDevelopmentKeys_InDevelopmentWithSimulationEnabled_LoadsKeysOutsideRepo" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0032829" startTime="2026-12-18T10:18:29.6548412+07:00" endTime="2026-12-18T10:18:29.6555687+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd1f38b2-26b4-4e13-971d-482efa438358" />
+    <UnitTestResult executionId="4828a73d-5428-4e25-9154-d05ed81ecb7d" testId="5d54d3ff-0881-a712-f889-e5500687263e" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;0.0.0.0&quot;, expected: False)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000010" startTime="2026-12-18T10:18:29.6905913+07:00" endTime="2026-12-18T10:18:29.6906132+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4828a73d-5428-4e25-9154-d05ed81ecb7d" />
+    <UnitTestResult executionId="617b7e46-7fce-40ce-9e05-ed94d9e59fca" testId="a3f1600b-3382-3e49-2cef-f40f364cb39e" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;LOCALHOST&quot;, expected: True)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000063" startTime="2026-12-18T10:18:29.6901088+07:00" endTime="2026-12-18T10:18:29.6902484+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="617b7e46-7fce-40ce-9e05-ed94d9e59fca" />
+    <UnitTestResult executionId="d96df13b-dbfd-4e75-bdf5-dc3119d57770" testId="3e8d5d7b-61de-be79-fa98-922dcca029a9" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InDevelopment_RejectsShortKey" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0002643" startTime="2026-12-18T10:18:29.6931788+07:00" endTime="2026-12-18T10:18:29.6932319+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d96df13b-dbfd-4e75-bdf5-dc3119d57770" />
+    <UnitTestResult executionId="23420066-bef5-4b73-9d2d-baa5e7346279" testId="1060f9e6-3177-cb32-27f5-6a137645744f" testName="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.LoadOrCreate_RejectsInvalidOrDuplicateKeyFile" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0030526" startTime="2026-12-18T10:18:29.6541795+07:00" endTime="2026-12-18T10:18:29.6542293+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23420066-bef5-4b73-9d2d-baa5e7346279" />
+    <UnitTestResult executionId="6f591430-4825-4c06-8238-4089ffb9ba01" testId="d72e9df6-941a-453c-a719-eeb8b9059be2" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InProduction_RejectsStartup" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0003488" startTime="2026-12-18T10:18:29.6928223+07:00" endTime="2026-12-18T10:18:29.6928635+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f591430-4825-4c06-8238-4089ffb9ba01" />
+    <UnitTestResult executionId="34ac62bd-f657-4e22-b7ae-bb68bf9a928f" testId="65566e5a-a901-aa35-bd6a-108bbd8e4bcd" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: null, expected: False)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000012" startTime="2026-12-18T10:18:29.6905110+07:00" endTime="2026-12-18T10:18:29.6905397+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34ac62bd-f657-4e22-b7ae-bb68bf9a928f" />
+    <UnitTestResult executionId="d07c5a9d-3df0-4ff8-b2c1-6fd918d9e663" testId="d906ae89-62db-eb35-3385-63aead7765ee" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.DatabaseAutoInitialize_InDevelopment_IsAllowed" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0003187" startTime="2026-12-18T10:18:29.6924014+07:00" endTime="2026-12-18T10:18:29.6924587+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d07c5a9d-3df0-4ff8-b2c1-6fd918d9e663" />
+    <UnitTestResult executionId="26e11958-6711-4d22-a3c4-eeebefc7d31b" testId="2efce08a-ad64-cc81-282f-ede7983b8366" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;127.0.0.1&quot;, expected: True)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000011" startTime="2026-12-18T10:18:29.6908776+07:00" endTime="2026-12-18T10:18:29.6908981+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26e11958-6711-4d22-a3c4-eeebefc7d31b" />
+    <UnitTestResult executionId="df5dd976-c199-4d28-a9a6-9835c5f14a2e" testId="a89bdc31-2a7d-5201-ffe1-bcd0cac347b4" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;localhost&quot;, expected: True)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0002448" startTime="2026-12-18T10:18:29.6649443+07:00" endTime="2026-12-18T10:18:29.6651217+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df5dd976-c199-4d28-a9a6-9835c5f14a2e" />
+    <UnitTestResult executionId="160e2783-e4f0-4769-91d8-432e550e1ab3" testId="a55342e4-4bd1-af46-7b6c-950e12c3218b" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InStaging_RejectsStartup" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0020779" startTime="2026-12-18T10:18:29.6637206+07:00" endTime="2026-12-18T10:18:29.6637486+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="160e2783-e4f0-4769-91d8-432e550e1ab3" />
+    <UnitTestResult executionId="6dab7038-6620-41d8-8d4c-e540c4476c83" testId="667f372b-e111-dabe-9798-15cfb07aa046" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationDisabled_InProduction_StartsWithoutKeys" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000869" startTime="2026-12-18T10:18:29.6925963+07:00" endTime="2026-12-18T10:18:29.6926338+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6dab7038-6620-41d8-8d4c-e540c4476c83" />
+    <UnitTestResult executionId="6a1a3be5-86e9-4e3f-962f-20136860fc50" testId="e165ddbe-d999-600e-2a59-7c75211b2f26" testName="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;[::1]&quot;, expected: True)" computerName="ILPJM-ICT-ANSO" duration="00:00:00.0000009" startTime="2026-12-18T10:18:29.6907639+07:00" endTime="2026-12-18T10:18:29.6907885+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a1a3be5-86e9-4e3f-962f-20136860fc50" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InDevelopment_RejectsShortKey" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="3e8d5d7b-61de-be79-fa98-922dcca029a9">
+      <Execution id="d96df13b-dbfd-4e75-bdf5-dc3119d57770" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="SimulationEnabled_InDevelopment_RejectsShortKey" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;::1&quot;, expected: True)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="95048e5e-358e-eb76-f609-3d0beec241dc">
+      <Execution id="26b184e6-cb15-48ac-9786-954d45f92db3" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InProduction_RejectsStartup" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="d72e9df6-941a-453c-a719-eeb8b9059be2">
+      <Execution id="6f591430-4825-4c06-8238-4089ffb9ba01" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="SimulationEnabled_InProduction_RejectsStartup" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InDevelopment_RequiresValidKeys" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="a5f1334c-dc79-47ce-6074-bc74cc20d538">
+      <Execution id="66b98a0b-dde1-422a-884a-98826633e8fc" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="SimulationEnabled_InDevelopment_RequiresValidKeys" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;&quot;, expected: False)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="162f9535-5c19-8e38-297f-a982b7423d72">
+      <Execution id="36dd31e8-b98b-407f-90b1-800d27d3e0c8" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.EndToEndFlowTests.SimulationOff_Returns404ForAuthRoutes_AndDoesNotRevealSimulation" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="b12f1013-3f34-591f-2ef4-4286fd7da3e1">
+      <Execution id="c2ab0acd-201e-460d-8bcf-579662da818d" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.EndToEndFlowTests" name="SimulationOff_Returns404ForAuthRoutes_AndDoesNotRevealSimulation" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.LocalRequest_RequiresHttps_AllowedHost_AndLoopbackRemote" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="89bdc6da-16f2-9d09-553d-07ca97c3b438">
+      <Execution id="9be28632-f63d-4a9c-8e42-638c80ef89fa" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="LocalRequest_RequiresHttps_AllowedHost_AndLoopbackRemote" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.EndToEndFlowTests.OtpLogin_InvalidCodeReturns400Generic_AndValidCodeCreatesSessionWithNoStore" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="5ca859e1-4f6f-082b-c0c3-b1b8fca760e4">
+      <Execution id="07755838-44e8-44e0-944c-6b1b7d1d8af3" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.EndToEndFlowTests" name="OtpLogin_InvalidCodeReturns400Generic_AndValidCodeCreatesSessionWithNoStore" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.SqlServerIntegrationTests.DisposableTestDatabase_HasExpectedSchemaScriptsApplied" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="5aba383c-6c35-2312-6b3f-4ad096243be2">
+      <Execution id="008cb808-243b-4f65-ad6a-0ff26ffe4161" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.SqlServerIntegrationTests" name="DisposableTestDatabase_HasExpectedSchemaScriptsApplied" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationEnabled_InStaging_RejectsStartup" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="a55342e4-4bd1-af46-7b6c-950e12c3218b">
+      <Execution id="160e2783-e4f0-4769-91d8-432e550e1ab3" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="SimulationEnabled_InStaging_RejectsStartup" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;localhost&quot;, expected: True)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="a89bdc31-2a7d-5201-ffe1-bcd0cac347b4">
+      <Execution id="df5dd976-c199-4d28-a9a6-9835c5f14a2e" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.EndToEndFlowTests.Unauthenticated_ProtectedRequests_RedirectOr401_AndForbiddenRoleGets403Audit" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="9b996131-397c-d1f3-1443-bbeaebf09847">
+      <Execution id="801893b0-380c-4d60-a41d-e184bf3fe02f" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.EndToEndFlowTests" name="Unauthenticated_ProtectedRequests_RedirectOr401_AndForbiddenRoleGets403Audit" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;localhost.evil.example&quot;, expected: False)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="57c6d41f-63be-8d0a-cf09-f8f13ad86baa">
+      <Execution id="817cd5db-b396-4b73-934d-7a0b220c1b17" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;192.168.1.10&quot;, expected: False)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="16999cb5-60f3-1457-c295-e055b7e36ed0">
+      <Execution id="608cdec0-b510-46b7-843b-806fb61fe8d3" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;0.0.0.0&quot;, expected: False)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="5d54d3ff-0881-a712-f889-e5500687263e">
+      <Execution id="4828a73d-5428-4e25-9154-d05ed81ecb7d" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: null, expected: False)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="65566e5a-a901-aa35-bd6a-108bbd8e4bcd">
+      <Execution id="34ac62bd-f657-4e22-b7ae-bb68bf9a928f" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.EndToEndFlowTests.Overposting_AndOrderOwnership_AreEnforced_OnDealerRoutes" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="a6f1702c-c531-65a4-3890-c58182b501c6">
+      <Execution id="912eda49-6278-49e3-af4b-4fce7f575726" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.EndToEndFlowTests" name="Overposting_AndOrderOwnership_AreEnforced_OnDealerRoutes" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.EndToEndFlowTests.FullOrderWorkflow_ThroughHttpForAllRoles" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="5751c6be-8c69-bcac-4b5a-a2c97c8d6642">
+      <Execution id="806a0128-ec44-4c48-bf00-1c0c5fed4c99" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.EndToEndFlowTests" name="FullOrderWorkflow_ThroughHttpForAllRoles" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.EnsureDevelopmentKeys_InDevelopmentWithSimulationEnabled_LoadsKeysOutsideRepo" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="5303b67b-22b3-6834-575b-b2b03dee0a7f">
+      <Execution id="fd1f38b2-26b4-4e13-971d-482efa438358" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests" name="EnsureDevelopmentKeys_InDevelopmentWithSimulationEnabled_LoadsKeysOutsideRepo" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.EnsureDevelopmentKeys_PreservesExistingConfiguredKey" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="4d8213f6-c292-0931-43c0-e4c568b4e0b2">
+      <Execution id="d074cd5b-6e6f-4fee-88d3-2ed9735b8ca7" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests" name="EnsureDevelopmentKeys_PreservesExistingConfiguredKey" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;127.0.0.1&quot;, expected: True)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="2efce08a-ad64-cc81-282f-ede7983b8366">
+      <Execution id="26e11958-6711-4d22-a3c4-eeebefc7d31b" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;[::1]&quot;, expected: True)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="e165ddbe-d999-600e-2a59-7c75211b2f26">
+      <Execution id="6a1a3be5-86e9-4e3f-962f-20136860fc50" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.DatabaseAutoInitialize_Disabled_IsAllowedInProduction" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="f5fec781-c154-c8f3-b1ce-93a828374dd9">
+      <Execution id="647e89eb-cb01-49e2-86a2-e4aa8dbd69e7" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="DatabaseAutoInitialize_Disabled_IsAllowedInProduction" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.SimulationDisabled_InProduction_StartsWithoutKeys" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="667f372b-e111-dabe-9798-15cfb07aa046">
+      <Execution id="6dab7038-6620-41d8-8d4c-e540c4476c83" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="SimulationDisabled_InProduction_StartsWithoutKeys" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;evil.example&quot;, expected: False)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="613023e9-b95c-79ed-229b-8d9310e00dcd">
+      <Execution id="8a1d0fbc-a732-4e54-8ae7-9a616ce7b003" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.LoadOrCreate_RejectsInvalidOrDuplicateKeyFile" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="1060f9e6-3177-cb32-27f5-6a137645744f">
+      <Execution id="23420066-bef5-4b73-9d2d-baa5e7346279" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests" name="LoadOrCreate_RejectsInvalidOrDuplicateKeyFile" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.LoadOrCreate_CreatesTwoDistinctValidBase64Keys_AndReusesSameFile" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="bef8f8d9-cfc9-46f2-71eb-74252183537e">
+      <Execution id="3d40493c-1c1a-4262-811b-59ec237170eb" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests" name="LoadOrCreate_CreatesTwoDistinctValidBase64Keys_AndReusesSameFile" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.DatabaseAutoInitialize_InDevelopment_IsAllowed" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="d906ae89-62db-eb35-3385-63aead7765ee">
+      <Execution id="d07c5a9d-3df0-4ff8-b2c1-6fd918d9e663" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="DatabaseAutoInitialize_InDevelopment_IsAllowed" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests.EnsureDevelopmentKeys_InProduction_DoesNotCreateOrConfigureKeys" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="48cd7b7d-fbb6-e816-f925-d6997d54f883">
+      <Execution id="c5e8b35a-ac3c-482c-a5d9-b64958018b58" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.DevelopmentKeyStoreTests" name="EnsureDevelopmentKeys_InProduction_DoesNotCreateOrConfigureKeys" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.AllowedHost_AllowlistMatchesLoopbackOnly(host: &quot;LOCALHOST&quot;, expected: True)" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="a3f1600b-3382-3e49-2cef-f40f364cb39e">
+      <Execution id="617b7e46-7fce-40ce-9e05-ed94d9e59fca" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="AllowedHost_AllowlistMatchesLoopbackOnly" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.RuntimeGuardTests.DatabaseAutoInitialize_InProduction_RejectsStartup" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="b52f69dc-12b1-d791-11c7-fdab65d78f86">
+      <Execution id="d83ecffa-e65a-4c4f-8ed1-fb2f09891269" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.RuntimeGuardTests" name="DatabaseAutoInitialize_InProduction_RejectsStartup" />
+    </UnitTest>
+    <UnitTest name="DealerTrack.IntegrationTests.EndToEndFlowTests.LoginPage_RendersSecurityHeaders_AndNoInlineScripts" storage="d:\repo_2\ta_security\tests\dealertrack.integrationtests\bin\debug\net10.0\dealertrack.integrationtests.dll" id="3a6548ca-a77b-da92-1db1-c1b2a88fc529">
+      <Execution id="506a569b-e721-4940-880e-408479d8de21" />
+      <TestMethod codeBase="D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="DealerTrack.IntegrationTests.EndToEndFlowTests" name="LoginPage_RendersSecurityHeaders_AndNoInlineScripts" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a6f1702c-c531-65a4-3890-c58182b501c6" executionId="912eda49-6278-49e3-af4b-4fce7f575726" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a5f1334c-dc79-47ce-6074-bc74cc20d538" executionId="66b98a0b-dde1-422a-884a-98826633e8fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b996131-397c-d1f3-1443-bbeaebf09847" executionId="801893b0-380c-4d60-a41d-e184bf3fe02f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bef8f8d9-cfc9-46f2-71eb-74252183537e" executionId="3d40493c-1c1a-4262-811b-59ec237170eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57c6d41f-63be-8d0a-cf09-f8f13ad86baa" executionId="817cd5db-b396-4b73-934d-7a0b220c1b17" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95048e5e-358e-eb76-f609-3d0beec241dc" executionId="26b184e6-cb15-48ac-9786-954d45f92db3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d8213f6-c292-0931-43c0-e4c568b4e0b2" executionId="d074cd5b-6e6f-4fee-88d3-2ed9735b8ca7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="162f9535-5c19-8e38-297f-a982b7423d72" executionId="36dd31e8-b98b-407f-90b1-800d27d3e0c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a6548ca-a77b-da92-1db1-c1b2a88fc529" executionId="506a569b-e721-4940-880e-408479d8de21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b12f1013-3f34-591f-2ef4-4286fd7da3e1" executionId="c2ab0acd-201e-460d-8bcf-579662da818d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="89bdc6da-16f2-9d09-553d-07ca97c3b438" executionId="9be28632-f63d-4a9c-8e42-638c80ef89fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5fec781-c154-c8f3-b1ce-93a828374dd9" executionId="647e89eb-cb01-49e2-86a2-e4aa8dbd69e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="613023e9-b95c-79ed-229b-8d9310e00dcd" executionId="8a1d0fbc-a732-4e54-8ae7-9a616ce7b003" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ca859e1-4f6f-082b-c0c3-b1b8fca760e4" executionId="07755838-44e8-44e0-944c-6b1b7d1d8af3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16999cb5-60f3-1457-c295-e055b7e36ed0" executionId="608cdec0-b510-46b7-843b-806fb61fe8d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5751c6be-8c69-bcac-4b5a-a2c97c8d6642" executionId="806a0128-ec44-4c48-bf00-1c0c5fed4c99" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b52f69dc-12b1-d791-11c7-fdab65d78f86" executionId="d83ecffa-e65a-4c4f-8ed1-fb2f09891269" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5aba383c-6c35-2312-6b3f-4ad096243be2" executionId="008cb808-243b-4f65-ad6a-0ff26ffe4161" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48cd7b7d-fbb6-e816-f925-d6997d54f883" executionId="c5e8b35a-ac3c-482c-a5d9-b64958018b58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5303b67b-22b3-6834-575b-b2b03dee0a7f" executionId="fd1f38b2-26b4-4e13-971d-482efa438358" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d54d3ff-0881-a712-f889-e5500687263e" executionId="4828a73d-5428-4e25-9154-d05ed81ecb7d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3f1600b-3382-3e49-2cef-f40f364cb39e" executionId="617b7e46-7fce-40ce-9e05-ed94d9e59fca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e8d5d7b-61de-be79-fa98-922dcca029a9" executionId="d96df13b-dbfd-4e75-bdf5-dc3119d57770" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1060f9e6-3177-cb32-27f5-6a137645744f" executionId="23420066-bef5-4b73-9d2d-baa5e7346279" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d72e9df6-941a-453c-a719-eeb8b9059be2" executionId="6f591430-4825-4c06-8238-4089ffb9ba01" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65566e5a-a901-aa35-bd6a-108bbd8e4bcd" executionId="34ac62bd-f657-4e22-b7ae-bb68bf9a928f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d906ae89-62db-eb35-3385-63aead7765ee" executionId="d07c5a9d-3df0-4ff8-b2c1-6fd918d9e663" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2efce08a-ad64-cc81-282f-ede7983b8366" executionId="26e11958-6711-4d22-a3c4-eeebefc7d31b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a89bdc31-2a7d-5201-ffe1-bcd0cac347b4" executionId="df5dd976-c199-4d28-a9a6-9835c5f14a2e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a55342e4-4bd1-af46-7b6c-950e12c3218b" executionId="160e2783-e4f0-4769-91d8-432e550e1ab3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="667f372b-e111-dabe-9798-15cfb07aa046" executionId="6dab7038-6620-41d8-8d4c-e540c4476c83" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e165ddbe-d999-600e-2a59-7c75211b2f26" executionId="6a1a3be5-86e9-4e3f-962f-20136860fc50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="32" executed="31" passed="31" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.08]   Discovering: DealerTrack.IntegrationTests&#xD;
+[xUnit.net 00:00:00.12]   Discovered:  DealerTrack.IntegrationTests&#xD;
+[xUnit.net 00:00:00.15]   Starting:    DealerTrack.IntegrationTests&#xD;
+[xUnit.net 00:00:00.23]       NOT RUN: set DEALERTRACK_TEST_CONNECTION to an explicitly disposable test database that already has scripts 001-004 applied.&#xD;
+Test 'DealerTrack.IntegrationTests.SqlServerIntegrationTests.DisposableTestDatabase_HasExpectedSchemaScriptsApplied' was skipped in the test run.&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {8da9f37b-60bd-415d-bd91-18eca6d3f8a3} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {6fcdd3a0-aa62-4fd6-a0a0-e488ac345cb5} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {d98e7a5e-7294-4f20-9dc1-2501ec302c14} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 4 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {418a9850-5025-4b9e-82cb-49dbfd6c5b37} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 5 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 2 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.Antiforgery.DefaultAntiforgery[8]&#xD;
+      The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 3 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 4 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 4 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {9dc78eb9-41d3-48a0-8fc2-2c6cb9ef6012} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {aba5dc31-be83-4afd-a060-3fe7daf1e199} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]&#xD;
+      No XML encryptor configured. Key {297a7770-269e-43dc-ae6f-da4cf00893dd} may be persisted to storage in unencrypted form.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repo_2\ta_security\src\DealerTrack.Web&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 9 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:02.49]   Finished:    DealerTrack.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="ILPJM-ICT-ANSO" outcome="Warning" timestamp="2026-12-18T10:18:29.6631416+07:00">
+        <Text>[xUnit.net 00:00:00.23]     DealerTrack.IntegrationTests.SqlServerIntegrationTests.DisposableTestDatabase_HasExpectedSchemaScriptsApplied [SKIP]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

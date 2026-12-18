@@ -1,0 +1,6 @@
+Test run for D:\Repo_2\ta_security\tests\DealerTrack.IntegrationTests\bin\Debug\net10.0\DealerTrack.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: D:\Repo_2\ta_security\evidence\integration\no-git\results.trx
+Results File: D:\Repo_2\ta_security\evidence\integration\no-git\results.trx
+
+Passed!  - Failed:     0, Passed:    31, Skipped:     1, Total:    32, Duration: 2 s - DealerTrack.IntegrationTests.dll (net10.0)

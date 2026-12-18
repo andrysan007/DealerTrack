@@ -1,0 +1,56 @@
+@model OrderDetailViewModel
+@{
+    ViewData["Title"] = "Detail Pesanan";
+    ViewData["Subtitle"] = "Hanya baca. Hubungi admin penjualan untuk perubahan status.";
+    var order = Model.Order;
+}
+<div class="eyebrow">@order.OrderNo</div>
+<div class="headline">
+    <div>
+        <h1>Detail Pesanan</h1>
+        <p>@order.DealerName (@order.DealerCode)</p>
+    </div>
+    <a class="btn btn-secondary" href="/dealer/orders">Kembali ke daftar</a>
+</div>
+<section class="card detail-grid">
+    <div>
+        <div class="metric-label">Status</div>
+        <div><partial name="_StatusBadge" model="order.Status" /></div>
+    </div>
+    <div>
+        <div class="metric-label">Total qty</div>
+        <div class="detail-val">@order.TotalQty</div>
+    </div>
+    <div>
+        <div class="metric-label">Dibuat</div>
+        <div class="detail-val">@WibTime.FormatDateTime(order.CreatedUtc)</div>
+    </div>
+    <div>
+        <div class="metric-label">Diperbarui</div>
+        <div class="detail-val">@WibTime.FormatDateTime(order.UpdatedUtc)</div>
+    </div>
+</section>
+<section class="card">
+    <h2>Alamat pengiriman</h2>
+    <p>@order.ShippingAddress</p>
+    @if (order.Shipment is not null)
+    {
+        <h2>Pengiriman simulasi</h2>
+        <dl class="kv">
+            <dt>Nomor resi</dt>
+            <dd>@order.Shipment.TrackingNo</dd>
+            <dt>Dikirim</dt>
+            <dd>@WibTime.FormatDateTime(order.Shipment.ShippedUtc)</dd>
+            <dt>Diterima</dt>
+            <dd>@(order.Shipment.DeliveredUtc is null ? "Belum diterima" : WibTime.FormatDateTime(order.Shipment.DeliveredUtc.Value))</dd>
+        </dl>
+    }
+</section>
+<section class="card">
+    <h2>Produk dipesan</h2>
+    <partial name="_OrderItemsTable" model="order.Items" />
+</section>
+<section class="card">
+    <h2>Riwayat status</h2>
+    <partial name="_Timeline" model="order.Timeline" />
+</section>

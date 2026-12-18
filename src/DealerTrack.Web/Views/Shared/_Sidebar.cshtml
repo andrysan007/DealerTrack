@@ -1,0 +1,39 @@
+@{
+    var role = User.GetRole();
+    var path = Context.Request.Path.Value ?? string.Empty;
+    string NavClass(string href, bool exact = false)
+    {
+        var active = exact
+            ? path.Equals(href, StringComparison.OrdinalIgnoreCase)
+            : path.StartsWith(href, StringComparison.OrdinalIgnoreCase);
+        return active ? "nav active" : "nav";
+    }
+}
+<aside id="app-sidebar" class="sidebar" aria-label="Navigasi utama">
+    <div class="brand">
+        <span class="logo" aria-hidden="true">DT</span>
+        <span>DealerTrack</span>
+    </div>
+    <div class="sub">Workspace latihan</div>
+    <nav aria-label="Menu @User.GetRoleLabel()">
+        @if (role == UserRole.Dealer)
+        {
+            <a class="@NavClass("/dashboard", true)" href="/dashboard">Dashboard</a>
+            <a class="@NavClass("/dealer/catalog")" href="/dealer/catalog">Katalog Produk</a>
+            <a class="@NavClass("/dealer/orders")" href="/dealer/orders">Pesanan Saya</a>
+        }
+        else if (role == UserRole.SalesAdmin)
+        {
+            <a class="@NavClass("/dashboard", true)" href="/dashboard">Dashboard</a>
+            <a class="@NavClass("/sales/inbox")" href="/sales/inbox">Pesanan Masuk</a>
+            <a class="@NavClass("/sales/orders")" href="/sales/orders">Kelola Pesanan</a>
+        }
+        else if (role == UserRole.Warehouse)
+        {
+            <a class="@NavClass("/dashboard", true)" href="/dashboard">Dashboard</a>
+            <a class="@NavClass("/warehouse/queue")" href="/warehouse/queue">Antrean Fulfillment</a>
+            <a class="@NavClass("/warehouse/shipments")" href="/warehouse/shipments">Status Pengiriman</a>
+        }
+    </nav>
+    <div class="side-note">Secure SDLC · Kelompok 2<br />Environment: Local Development</div>
+</aside>

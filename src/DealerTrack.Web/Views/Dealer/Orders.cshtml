@@ -1,0 +1,56 @@
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "Pesanan Saya";
+    ViewData["Subtitle"] = "Pantau semua pesanan milik dealer Anda.";
+    ViewData["DetailBase"] = "/dealer/orders";
+}
+<div class="eyebrow">Pesanan</div>
+<div class="headline">
+    <div>
+        <h1>Pesanan Saya</h1>
+        <p>Daftar ini hanya memuat pesanan dari akun dealer Anda.</p>
+    </div>
+    <a class="btn btn-primary" href="/dealer/orders/new">+ Buat Pesanan</a>
+</div>
+<section class="card">
+    <form method="get" action="/dealer/orders" class="filters">
+        <div class="field">
+            <label for="q">Cari nomor order</label>
+            <input id="q" name="q" type="search" maxlength="60" value="@Model.Q" />
+        </div>
+        <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="">Semua status</option>
+                @foreach (var status in Enum.GetValues<OrderStatus>())
+                {
+                    <option value="@status.ToCode()" selected="@(string.Equals(Model.Status, status.ToCode(), StringComparison.OrdinalIgnoreCase))">@status.ToLabel()</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label for="from">Dari tanggal</label>
+            <input id="from" name="from" type="date" value="@Model.From" />
+        </div>
+        <div class="field">
+            <label for="to">Sampai tanggal</label>
+            <input id="to" name="to" type="date" value="@Model.To" />
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-secondary">Terapkan</button>
+            <a class="btn btn-ghost" href="/dealer/orders">Reset</a>
+        </div>
+    </form>
+    @if (Model.Page.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Belum ada pesanan yang sesuai filter.</p>
+            <a class="btn btn-primary" href="/dealer/catalog">Buka Katalog</a>
+        </div>
+    }
+    else
+    {
+        <partial name="_OrdersTable" model="Model.Page.Items" />
+    }
+    <partial name="_Pagination" model="Model.Pager" />
+</section>

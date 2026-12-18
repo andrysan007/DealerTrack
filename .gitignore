@@ -1,0 +1,41 @@
+# Build output
+bin/
+obj/
+
+# IDE / user state
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+
+# Local test / tooling output
+TestResults/
+coverage/
+*.coverage
+
+# Local secrets and environment overrides (never commit)
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+hmac-keys.json
+dev-keys/
+
+# Local database dumps / backups
+*.bak
+*.trn
+*.dacpac.bak
+*.mdf
+*.ldf
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+scratch/

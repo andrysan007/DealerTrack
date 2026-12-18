@@ -1,0 +1,33 @@
+@model IReadOnlyList<OrderListItemDto>
+@{
+    var detailBase = ViewData["DetailBase"] as string ?? "/dealer/orders";
+}
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Nomor order</th>
+                <th scope="col">Dealer</th>
+                <th scope="col">Total qty</th>
+                <th scope="col">Status</th>
+                <th scope="col">Dibuat</th>
+                <th scope="col">Resi</th>
+                <th scope="col">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td><a href="@detailBase/@order.OrderId">@order.OrderNo</a></td>
+                    <td>@order.DealerName</td>
+                    <td>@order.TotalQty</td>
+                    <td><partial name="_StatusBadge" model="order.Status" /></td>
+                    <td>@WibTime.FormatDateTime(order.CreatedUtc)</td>
+                    <td>@(order.TrackingNo ?? "—")</td>
+                    <td><a class="link-action" href="@detailBase/@order.OrderId">Lihat detail</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

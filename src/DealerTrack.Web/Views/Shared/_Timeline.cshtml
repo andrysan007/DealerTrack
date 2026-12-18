@@ -1,0 +1,25 @@
+@model IReadOnlyList<TimelineEntryDto>
+@if (Model.Count == 0)
+{
+    <p>Belum ada riwayat perubahan.</p>
+}
+else
+{
+    <ol class="timeline">
+        @for (var index = 0; index < Model.Count; index++)
+        {
+            var item = Model[index];
+            var css = item.ToStatus == OrderStatus.Rejected
+                ? "danger"
+                : (index == Model.Count - 1 ? "current" : string.Empty);
+            <li class="@css">
+                <strong>@item.ToStatus.ToLabel()</strong>
+                <span>@WibTime.FormatDateTime(item.ChangedUtc) · @item.ActorRole</span>
+                @if (!string.IsNullOrWhiteSpace(item.Note))
+                {
+                    <p class="timeline-note">@item.Note</p>
+                }
+            </li>
+        }
+    </ol>
+}

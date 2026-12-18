@@ -1,0 +1,38 @@
+@model PagerModel
+@if (Model.TotalPages > 1)
+{
+    <nav class="pagination" aria-label="Navigasi halaman">
+        @if (Model.Page > 1)
+        {
+            <a class="page-link" href="@Model.UrlFor(Model.Page - 1)" rel="prev">Sebelumnya</a>
+        }
+        else
+        {
+            <span class="page-link disabled" aria-disabled="true">Sebelumnya</span>
+        }
+        @for (var pageNumber = Math.Max(1, Model.Page - 2); pageNumber <= Math.Min(Model.TotalPages, Model.Page + 2); pageNumber++)
+        {
+            if (pageNumber == Model.Page)
+            {
+                <span class="page-link current" aria-current="page">@pageNumber</span>
+            }
+            else
+            {
+                <a class="page-link" href="@Model.UrlFor(pageNumber)">@pageNumber</a>
+            }
+        }
+        @if (Model.Page < Model.TotalPages)
+        {
+            <a class="page-link" href="@Model.UrlFor(Model.Page + 1)" rel="next">Berikutnya</a>
+        }
+        else
+        {
+            <span class="page-link disabled" aria-disabled="true">Berikutnya</span>
+        }
+    </nav>
+    <p class="page-info">Halaman @Model.Page dari @Model.TotalPages · @Model.TotalCount data</p>
+}
+else if (Model.TotalCount > 0)
+{
+    <p class="page-info">@Model.TotalCount data</p>
+}

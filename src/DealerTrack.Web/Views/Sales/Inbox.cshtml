@@ -1,0 +1,38 @@
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "Pesanan Masuk";
+    ViewData["Subtitle"] = "Pesanan berstatus Pesanan Masuk yang perlu ditinjau.";
+    ViewData["DetailBase"] = "/sales/orders";
+}
+<div class="eyebrow">Antrean penjualan</div>
+<div class="headline">
+    <div>
+        <h1>Pesanan Masuk</h1>
+        <p>Proses pesanan baru dengan menekan Mulai Proses atau tolak dengan alasan yang jelas.</p>
+    </div>
+    <a class="btn btn-secondary" href="/sales/orders">Semua Pesanan</a>
+</div>
+<section class="card">
+    <form method="get" action="/sales/inbox" class="filters">
+        <div class="field">
+            <label for="q">Cari nomor order atau dealer</label>
+            <input id="q" name="q" type="search" maxlength="60" value="@Model.Q" />
+        </div>
+        <button type="submit" class="btn btn-secondary">Cari</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Q))
+        {
+            <a class="btn btn-ghost" href="/sales/inbox">Reset</a>
+        }
+    </form>
+    @if (Model.Page.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Tidak ada pesanan masuk yang menunggu ditinjau.</p>
+        </div>
+    }
+    else
+    {
+        <partial name="_OrdersTable" model="Model.Page.Items" />
+    }
+    <partial name="_Pagination" model="Model.Pager" />
+</section>

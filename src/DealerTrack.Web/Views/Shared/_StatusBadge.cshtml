@@ -1,0 +1,12 @@
+@model OrderStatus
+@{
+    var css = Model switch
+    {
+        OrderStatus.Delivered => "good",
+        OrderStatus.Rejected => "danger",
+        OrderStatus.Shipped => "info",
+        OrderStatus.Submitted => "neutral",
+        _ => "wait"
+    };
+}
+<span class="badge @css">@Model.ToLabel()</span>

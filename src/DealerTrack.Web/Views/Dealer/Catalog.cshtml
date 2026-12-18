@@ -1,0 +1,61 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Katalog Produk";
+    ViewData["Subtitle"] = "Pilih produk aktif untuk pesanan baru.";
+}
+<div class="eyebrow">Katalog</div>
+<div class="headline">
+    <div>
+        <h1>Katalog Produk</h1>
+        <p>Hanya produk aktif yang dapat dipesan. Produk nonaktif tidak ditampilkan.</p>
+    </div>
+    <a class="btn btn-primary" href="/dealer/orders/new">+ Buat Pesanan</a>
+</div>
+<section class="card">
+    <form method="get" action="/dealer/catalog" class="filters">
+        <div class="field">
+            <label for="q">Cari produk</label>
+            <input id="q" name="q" type="search" maxlength="60" value="@Model.Q" placeholder="Nama atau kode produk" />
+        </div>
+        <button type="submit" class="btn btn-secondary">Cari</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Q))
+        {
+            <a class="btn btn-ghost" href="/dealer/catalog">Reset</a>
+        }
+    </form>
+    @if (Model.Page.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Tidak ada produk aktif yang cocok dengan pencarian.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Kode</th>
+                        <th scope="col">Produk</th>
+                        <th scope="col">Satuan</th>
+                        <th scope="col">Deskripsi</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Page.Items)
+                    {
+                        <tr>
+                            <td>@product.ProductCode</td>
+                            <td>@product.ProductName</td>
+                            <td>@product.Unit</td>
+                            <td>@product.Description</td>
+                            <td><a class="link-action" href="/dealer/orders/new?productId=@product.ProductId">Pesan</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <partial name="_Pagination" model="Model.Pager" />
+</section>

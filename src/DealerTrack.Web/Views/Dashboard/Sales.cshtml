@@ -1,0 +1,77 @@
+@model SalesDashboardDto
+@{
+    ViewData["Title"] = "Dashboard Admin Penjualan";
+    ViewData["Subtitle"] = "Tinjau order masuk dan serahkan ke gudang.";
+}
+<div class="eyebrow">Sales operations</div>
+<div class="headline">
+    <div>
+        <h1>Dashboard Admin Penjualan</h1>
+        <p>Semua pesanan dari seluruh dealer untuk diproses sesuai tahapan.</p>
+    </div>
+    <a class="btn btn-primary" href="/sales/inbox">Tinjau Pesanan Masuk</a>
+</div>
+<div class="metrics">
+    <div class="card">
+        <div class="metric-label">Pesanan masuk</div>
+        <div class="metric-val">@Model.IncomingCount</div>
+        <div class="metric-note">Menunggu ditinjau</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Diproses</div>
+        <div class="metric-val">@Model.ProcessingCount</div>
+        <div class="metric-note">Sedang dikelola admin</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Siap gudang</div>
+        <div class="metric-val">@Model.ReadyCount</div>
+        <div class="metric-note">Sudah diserahkan ke gudang</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Ditolak</div>
+        <div class="metric-val">@Model.RejectedCount</div>
+        <div class="metric-note">Dengan alasan tercatat</div>
+    </div>
+</div>
+<section class="card">
+    <div class="card-head">
+        <h2>Aktivitas pesanan terbaru</h2>
+        <a href="/sales/orders">Kelola semua pesanan</a>
+    </div>
+    @if (Model.RecentOrders.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Belum ada pesanan yang masuk.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Nomor order</th>
+                        <th scope="col">Dealer</th>
+                        <th scope="col">Qty</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Diperbarui</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@order.OrderNo</td>
+                            <td>@order.DealerName</td>
+                            <td>@order.TotalQty</td>
+                            <td><partial name="_StatusBadge" model="order.Status" /></td>
+                            <td>@WibTime.FormatDateTime(order.UpdatedUtc)</td>
+                            <td><a href="/sales/orders/@order.OrderId">Tinjau</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

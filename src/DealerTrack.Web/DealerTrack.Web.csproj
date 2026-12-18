@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dealertrack-local-dev</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DealerTrack.Application\DealerTrack.Application.csproj" />
+    <ProjectReference Include="..\DealerTrack.Infrastructure\DealerTrack.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

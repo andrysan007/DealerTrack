@@ -1,0 +1,27 @@
+﻿@{
+    var title = ViewData["Title"] as string ?? "Dashboard";
+    var subtitle = ViewData["Subtitle"] as string;
+}
+<header class="top">
+    <div class="top-left">
+        <button type="button" class="menu-toggle" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">☰</button>
+        <div>
+            <div class="eyebrow">@User.GetRoleLabel()</div>
+            <strong class="top-title">@title</strong>
+            @if (!string.IsNullOrWhiteSpace(subtitle))
+            {
+                <div class="role">@subtitle</div>
+            }
+        </div>
+    </div>
+    <div class="top-right">
+        <div class="user-meta">
+            <span class="role">@User.GetRoleLabel()</span>
+            <span class="user-name">@User.GetDisplayName()</span>
+        </div>
+        <form method="post" action="/auth/logout" class="inline-form">
+        @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-ghost">Keluar</button>
+        </form>
+    </div>
+</header>

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DealerTrack.Domain\DealerTrack.Domain.csproj" />
+    <ProjectReference Include="..\DealerTrack.Application\DealerTrack.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Single source of truth for schema scripts; used by Development auto-initializer. -->
+    <EmbeddedResource Include="..\..\database\001_schema.sql" LogicalName="DealerTrack.Infrastructure.Database.001_schema.sql" />
+    <EmbeddedResource Include="..\..\database\002_constraints_indexes.sql" LogicalName="DealerTrack.Infrastructure.Database.002_constraints_indexes.sql" />
+    <EmbeddedResource Include="..\..\database\003_seed_demo.sql" LogicalName="DealerTrack.Infrastructure.Database.003_seed_demo.sql" />
+    <EmbeddedResource Include="..\..\database\004_verify.sql" LogicalName="DealerTrack.Infrastructure.Database.004_verify.sql" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

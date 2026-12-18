@@ -1,0 +1,24 @@
+@model IReadOnlyList<OrderItemDto>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Kode</th>
+                <th scope="col">Produk</th>
+                <th scope="col">Jumlah</th>
+                <th scope="col">Satuan</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductCode</td>
+                    <td>@item.ProductName</td>
+                    <td>@item.Qty</td>
+                    <td>@item.Unit</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

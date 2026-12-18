@@ -1,0 +1,76 @@
+@model DealerDashboardDto
+@{
+    ViewData["Title"] = "Dashboard Dealer";
+    ViewData["Subtitle"] = "Pantau pesanan dan pengiriman milik Anda.";
+}
+<div class="eyebrow">Order management</div>
+<div class="headline">
+    <div>
+        <h1>Dashboard Dealer</h1>
+        <p>Ringkasan ini hanya menghitung pesanan milik dealer Anda.</p>
+    </div>
+    <a class="btn btn-primary" href="/dealer/orders/new">+ Buat Pesanan</a>
+</div>
+<div class="metrics">
+    <div class="card">
+        <div class="metric-label">Total pesanan</div>
+        <div class="metric-val">@Model.TotalOrders</div>
+        <div class="metric-note">Semua status</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Diproses</div>
+        <div class="metric-val">@Model.ProcessingCount</div>
+        <div class="metric-note">Sedang ditangani admin</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Dikirim</div>
+        <div class="metric-val">@Model.ShippedCount</div>
+        <div class="metric-note">Dalam pengiriman simulasi</div>
+    </div>
+    <div class="card">
+        <div class="metric-label">Selesai</div>
+        <div class="metric-val">@Model.CompletedCount</div>
+        <div class="metric-note">Sudah diterima</div>
+    </div>
+</div>
+<section class="card">
+    <div class="card-head">
+        <h2>Pesanan terbaru</h2>
+        <a href="/dealer/orders">Lihat semua</a>
+    </div>
+    @if (Model.RecentOrders.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Belum ada pesanan. Mulai dengan memilih produk aktif di katalog.</p>
+            <a class="btn btn-primary" href="/dealer/catalog">Buka Katalog</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Nomor order</th>
+                        <th scope="col">Total qty</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Dibuat</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@order.OrderNo</td>
+                            <td>@order.TotalQty</td>
+                            <td><partial name="_StatusBadge" model="order.Status" /></td>
+                            <td>@WibTime.FormatDateTime(order.CreatedUtc)</td>
+                            <td><a href="/dealer/orders/@order.OrderId">Lihat detail</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

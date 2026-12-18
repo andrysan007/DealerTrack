@@ -1,0 +1,87 @@
+﻿@model OrderDetailViewModel
+@{
+    ViewData["Title"] = "Detail Pesanan";
+    ViewData["Subtitle"] = "Tinjau pesanan dan jalankan aksi sesuai status.";
+    var order = Model.Order;
+}
+<div class="eyebrow">@order.OrderNo</div>
+<div class="headline">
+    <div>
+        <h1>Detail Pesanan</h1>
+        <p>@order.DealerName (@order.DealerCode)</p>
+    </div>
+    <div class="headline-actions">
+        <a class="btn btn-secondary" href="/sales/inbox">Pesanan Masuk</a>
+        <a class="btn btn-secondary" href="/sales/orders">Kelola Pesanan</a>
+    </div>
+</div>
+<partial name="_ValidationSummary" model="Model.ErrorMessage is null && Model.FieldErrors.Count == 0 ? new ValidationSummaryModel() : new ValidationSummaryModel { Message = Model.ErrorMessage, FieldErrors = Model.FieldErrors }" />
+<section class="card detail-grid">
+    <div>
+        <div class="metric-label">Status</div>
+        <div><partial name="_StatusBadge" model="order.Status" /></div>
+    </div>
+    <div>
+        <div class="metric-label">Total qty</div>
+        <div class="detail-val">@order.TotalQty</div>
+    </div>
+    <div>
+        <div class="metric-label">Dibuat</div>
+        <div class="detail-val">@WibTime.FormatDateTime(order.CreatedUtc)</div>
+    </div>
+    <div>
+        <div class="metric-label">Diperbarui</div>
+        <div class="detail-val">@WibTime.FormatDateTime(order.UpdatedUtc)</div>
+    </div>
+</section>
+@if ((order.Status == OrderStatus.Submitted || order.Status == OrderStatus.Processing) && Model.ErrorKind == ErrorKind.Conflict)
+{
+    <div class="alert alert-warning" role="status">Muat ulang halaman untuk melihat status terbaru sebelum mencoba lagi.</div>
+}
+<section class="card action-panel">
+    <h2>Aksi penjualan</h2>
+    @if (order.Status == OrderStatus.Submitted)
+    {
+        <form method="post" action="/sales/orders/@order.OrderId/process" class="inline-form">
+        @Html.AntiForgeryToken()
+            <input type="hidden" name="rowVersion" value="@order.RowVersion" />
+            <button type="submit" class="btn btn-primary">Mulai Proses</button>
+        </form>
+    }
+    @if (order.Status == OrderStatus.Processing)
+    {
+        <form method="post" action="/sales/orders/@order.OrderId/handoff" class="inline-form">
+        @Html.AntiForgeryToken()
+            <input type="hidden" name="rowVersion" value="@order.RowVersion" />
+            <button type="submit" class="btn btn-primary">Serahkan ke Gudang</button>
+        </form>
+    }
+    @if (order.Status == OrderStatus.Submitted || order.Status == OrderStatus.Processing)
+    {
+        <form method="post" action="/sales/orders/@order.OrderId/reject" class="stack-form">
+        @Html.AntiForgeryToken()
+            <input type="hidden" name="rowVersion" value="@order.RowVersion" />
+            <div class="field">
+                <label for="reason">Alasan penolakan (10-300 karakter)</label>
+                <textarea id="reason" name="reason" rows="3" minlength="10" maxlength="300" required>@Model.Reason</textarea>
+            </div>
+            <button type="submit" class="btn btn-danger">Tolak Pesanan</button>
+        </form>
+    }
+    @if (order.Status is not (OrderStatus.Submitted or OrderStatus.Processing))
+    {
+        <p>Tidak ada aksi penjualan yang tersedia untuk status saat ini.</p>
+    }
+</section>
+<section class="card">
+    <h2>Alamat pengiriman</h2>
+    <p>@order.ShippingAddress</p>
+</section>
+<section class="card">
+    <h2>Produk dipesan</h2>
+    <partial name="_OrderItemsTable" model="order.Items" />
+</section>
+<section class="card">
+    <h2>Riwayat status</h2>
+    <partial name="_Timeline" model="order.Timeline" />
+</section>

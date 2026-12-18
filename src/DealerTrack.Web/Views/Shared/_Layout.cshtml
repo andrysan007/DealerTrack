@@ -1,0 +1,42 @@
+﻿@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var title = ViewData["Title"] as string ?? "DealerTrack";
+    var bodyClass = isAuthenticated ? "app-authenticated" : "app-anonymous";
+}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title · DealerTrack</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@bodyClass">
+    @if (isAuthenticated)
+    {
+        <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+        <div class="shell" id="app-shell">
+            <partial name="_Sidebar" />
+            <div class="sidebar-backdrop" data-sidebar-close aria-hidden="true"></div>
+            <div class="main-column">
+                <partial name="_Topbar" />
+                <main id="main-content" class="content" tabindex="-1">
+                    @RenderBody()
+                </main>
+                <footer class="foot">DealerTrack · Secure SDLC Kelompok 2 · Data latihan fiktif · Local Development</footer>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="auth-shell">
+            <main id="main-content" class="auth-content" tabindex="-1">
+                @RenderBody()
+            </main>
+            <footer class="foot auth-foot">DealerTrack · Secure SDLC Kelompok 2 · Data latihan fiktif · Local Development</footer>
+        </div>
+    }
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

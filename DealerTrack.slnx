@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DealerTrack.Application/DealerTrack.Application.csproj" />
+    <Project Path="src/DealerTrack.Domain/DealerTrack.Domain.csproj" />
+    <Project Path="src/DealerTrack.Infrastructure/DealerTrack.Infrastructure.csproj" />
+    <Project Path="src/DealerTrack.Web/DealerTrack.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DealerTrack.IntegrationTests/DealerTrack.IntegrationTests.csproj" />
+    <Project Path="tests/DealerTrack.UnitTests/DealerTrack.UnitTests.csproj" />
+  </Folder>
+</Solution>

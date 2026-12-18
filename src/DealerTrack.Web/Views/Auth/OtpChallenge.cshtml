@@ -1,0 +1,40 @@
+﻿@model OtpChallengeViewModel
+@{
+    ViewData["Title"] = "Verifikasi OTP";
+}
+<div class="auth-card card">
+    <div class="eyebrow">Verifikasi simulasi</div>
+    <h1>Masukkan kode OTP</h1>
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-error" role="alert" tabindex="-1">@Model.ErrorMessage</div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Code))
+    {
+        <div class="notice otp-panel" role="status">
+            <strong>Simulasi OTP · Local Development</strong><br />
+            @if (!string.IsNullOrWhiteSpace(Model.PhoneMasked))
+            {
+                <span>Nomor: @Model.PhoneMasked</span><br />
+            }
+            <span>Kode OTP (hanya tampil pada respons ini):</span>
+            <div class="otp-code" aria-label="Kode OTP simulasi">@Model.Code</div>
+            @if (Model.ExpiresUtc is not null)
+            {
+                <span>Berlaku sampai @WibTime.FormatDateTime(Model.ExpiresUtc.Value)</span>
+            }
+        </div>
+    }
+    <form method="post" action="/auth/otp/verify" class="form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="ChallengeId" value="@Model.ChallengeId" />
+        <div class="field">
+            <label for="code">Kode verifikasi 6 digit</label>
+            <input id="code" name="Code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required placeholder="••••••" aria-describedby="code-help" />
+            <p id="code-help" class="help">Masukkan 6 digit kode dari panel simulasi di atas. Kode hanya dapat digunakan satu kali.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Verifikasi &amp; Masuk</button>
+    </form>
+    <p class="foot-link"><a href="/auth/login">Kembali ke halaman masuk</a></p>
+    <div class="notice">Simulasi ini hanya aktif di Development lokal melalui HTTPS loopback. Hanya nomor demo yang terdaftar di halaman masuk yang dapat masuk. Jangan gunakan di luar latihan.</div>
+</div>

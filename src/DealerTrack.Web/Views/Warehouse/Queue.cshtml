@@ -1,0 +1,38 @@
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "Antrean Fulfillment";
+    ViewData["Subtitle"] = "Pesanan yang sudah siap gudang atau sedang dikemas.";
+    ViewData["DetailBase"] = "/warehouse/orders";
+}
+<div class="eyebrow">Operasi gudang</div>
+<div class="headline">
+    <div>
+        <h1>Antrean Fulfillment</h1>
+        <p>Hanya pesanan berstatus Siap Gudang atau Dikemas yang tampil di antrean ini.</p>
+    </div>
+    <a class="btn btn-secondary" href="/warehouse/shipments">Status Pengiriman</a>
+</div>
+<section class="card">
+    <form method="get" action="/warehouse/queue" class="filters">
+        <div class="field">
+            <label for="q">Cari nomor order atau dealer</label>
+            <input id="q" name="q" type="search" maxlength="60" value="@Model.Q" />
+        </div>
+        <button type="submit" class="btn btn-secondary">Cari</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Q))
+        {
+            <a class="btn btn-ghost" href="/warehouse/queue">Reset</a>
+        }
+    </form>
+    @if (Model.Page.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Tidak ada pesanan dalam antrean fulfillment.</p>
+        </div>
+    }
+    else
+    {
+        <partial name="_OrdersTable" model="Model.Page.Items" />
+    }
+    <partial name="_Pagination" model="Model.Pager" />
+</section>

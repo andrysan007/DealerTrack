@@ -1,0 +1,45 @@
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "Status Pengiriman";
+    ViewData["Subtitle"] = "Pesanan yang sudah dikirim dan menunggu konfirmasi diterima.";
+    ViewData["DetailBase"] = "/warehouse/orders";
+}
+<div class="eyebrow">Pengiriman simulasi</div>
+<div class="headline">
+    <div>
+        <h1>Status Pengiriman</h1>
+        <p>Semua nomor resi adalah data simulasi, bukan pengiriman nyata.</p>
+    </div>
+    <a class="btn btn-primary" href="/warehouse/queue">Antrean Fulfillment</a>
+</div>
+<section class="card">
+    <form method="get" action="/warehouse/shipments" class="filters">
+        <div class="field">
+            <label for="q">Cari nomor order, dealer, atau resi</label>
+            <input id="q" name="q" type="search" maxlength="60" value="@Model.Q" />
+        </div>
+        <div class="field">
+            <label for="status">Status pengiriman</label>
+            <select id="status" name="status">
+                <option value="">Semua</option>
+                <option value="@OrderStatus.Shipped.ToCode()" selected="@(string.Equals(Model.Status, OrderStatus.Shipped.ToCode(), StringComparison.OrdinalIgnoreCase))">@OrderStatus.Shipped.ToLabel()</option>
+                <option value="@OrderStatus.Delivered.ToCode()" selected="@(string.Equals(Model.Status, OrderStatus.Delivered.ToCode(), StringComparison.OrdinalIgnoreCase))">@OrderStatus.Delivered.ToLabel()</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button type="submit" class="btn btn-secondary">Terapkan</button>
+            <a class="btn btn-ghost" href="/warehouse/shipments">Reset</a>
+        </div>
+    </form>
+    @if (Model.Page.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Tidak ada data pengiriman yang sesuai filter.</p>
+        </div>
+    }
+    else
+    {
+        <partial name="_OrdersTable" model="Model.Page.Items" />
+    }
+    <partial name="_Pagination" model="Model.Pager" />
+</section>

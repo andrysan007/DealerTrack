@@ -1,0 +1,6 @@
+Test run for D:\Repo_2\ta_security\tests\DealerTrack.UnitTests\bin\Debug\net10.0\DealerTrack.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: D:\Repo_2\ta_security\evidence\unit\no-git\results.trx
+Results File: D:\Repo_2\ta_security\evidence\unit\no-git\results.trx
+
+Passed!  - Failed:     0, Passed:    96, Skipped:     0, Total:    96, Duration: 1 s - DealerTrack.UnitTests.dll (net10.0)

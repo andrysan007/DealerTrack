@@ -1,0 +1,76 @@
+﻿@model OrderNewViewModel
+@{
+    ViewData["Title"] = "Buat Pesanan";
+    ViewData["Subtitle"] = "Isi jumlah untuk produk yang dipesan.";
+    var qtyByProduct = new Dictionary<long, int?>();
+    foreach (var item in Model.Items)
+    {
+        if (item.ProductId is not null)
+        {
+            qtyByProduct[item.ProductId.Value] = item.Qty;
+        }
+    }
+}
+<div class="eyebrow">Pesanan baru</div>
+<div class="headline">
+    <div>
+        <h1>Buat Pesanan</h1>
+        <p>Alamat pengiriman mengikuti data dealer Anda dan tidak dapat diubah dari formulir.</p>
+    </div>
+    <a class="btn btn-secondary" href="/dealer/orders">Kembali ke daftar</a>
+</div>
+<section class="card">
+    <partial name="_ValidationSummary" model="Model.ErrorMessage is null && Model.FieldErrors.Count == 0 ? new ValidationSummaryModel() : new ValidationSummaryModel { Message = Model.ErrorMessage, FieldErrors = Model.FieldErrors }" />
+    <form method="post" action="/dealer/orders" class="form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="ClientRequestId" value="@Model.ClientRequestId" />
+        <div class="field">
+            <label>Alamat pengiriman</label>
+            <p class="readonly-value">@Model.ShippingAddress</p>
+            <p class="help">Alamat diambil dari profil dealer di server.</p>
+        </div>
+        @if (Model.Products.Count == 0)
+        {
+            <div class="empty-state">
+                <p>Tidak ada produk aktif yang dapat dipesan saat ini.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Kode</th>
+                            <th scope="col">Produk</th>
+                            <th scope="col">Satuan</th>
+                            <th scope="col">Jumlah (1-999)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var index = 0; index < Model.Products.Count; index++)
+                        {
+                            var product = Model.Products[index];
+                            var qty = qtyByProduct.TryGetValue(product.ProductId, out var existingQty) ? existingQty : null;
+                            <tr>
+                                <td>@product.ProductCode</td>
+                                <td>@product.ProductName</td>
+                                <td>@product.Unit</td>
+                                <td>
+                                    <input type="hidden" name="Items[@index].ProductId" value="@product.ProductId" />
+                                    <label class="sr-only" for="item-qty-@index">Jumlah @product.ProductName</label>
+                                    <input id="item-qty-@index" class="qty-input" name="Items[@index].Qty" type="number" inputmode="numeric" min="1" max="999" step="1" value="@qty" placeholder="0" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="help">Biarkan jumlah kosong untuk produk yang tidak dipesan. Minimal 1 dan maksimal 20 produk berbeda per pesanan.</p>
+        }
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Pesanan</button>
+            <a class="btn btn-ghost" href="/dealer/orders">Batal</a>
+        </div>
+    </form>
+</section>
