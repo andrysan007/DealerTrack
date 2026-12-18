@@ -255,6 +255,80 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
+    public async Task ResendOtp_SameBrowserCreatesFreshChallengeAndRevokesPrevious()
+    {
+        await using var h = new Harness();
+        const string binding = "binding-token-abcdefghijklmnop";
+        var first = await h.Service.RequestOtpAsync("+12025550101", "127.0.0.1", binding, "corr-1");
+
+        h.Clock.Advance(TimeSpan.FromSeconds(61));
+        var resent = await h.Service.ResendOtpAsync(first.Value!.ChallengeId, binding, "127.0.0.1", "corr-2");
+
+        Assert.True(resent.Success);
+        Assert.NotEqual(first.Value.ChallengeId, resent.Value!.ChallengeId);
+        Assert.Matches("^[0-9]{6}$", resent.Value.Code);
+        Assert.Equal("+1******0101", resent.Value.PhoneMasked);
+
+        var oldChallenge = await h.Db.OtpChallenges.AsNoTracking()
+            .SingleAsync(c => c.ChallengeId == first.Value.ChallengeId);
+        Assert.Equal(h.Clock.GetUtcNow().UtcDateTime, oldChallenge.RevokedUtc);
+        Assert.Null(oldChallenge.ConsumedUtc);
+
+        var newChallenge = await h.Db.OtpChallenges.AsNoTracking()
+            .SingleAsync(c => c.ChallengeId == resent.Value.ChallengeId);
+        Assert.Null(newChallenge.RevokedUtc);
+        Assert.Null(newChallenge.ConsumedUtc);
+        Assert.DoesNotContain(resent.Value.Code, System.Text.Encoding.UTF8.GetString(newChallenge.CodeMac));
+        Assert.Equal(2, await h.Db.AuditEvents.CountAsync(a => a.EventCode == "OTP_REQUESTED"));
+    }
+
+    [Fact]
+    public async Task ResendOtp_RequiresCurrentChallengeAndMatchingBrowserBinding()
+    {
+        await using var h = new Harness();
+        const string binding = "binding-token-abcdefghijklmnop";
+        var first = await h.Service.RequestOtpAsync("+12025550101", "127.0.0.1", binding, "corr-1");
+
+        var wrongBrowser = await h.Service.ResendOtpAsync(
+            first.Value!.ChallengeId,
+            "another-browser-binding-token",
+            "127.0.0.1",
+            "corr-2");
+
+        Assert.False(wrongBrowser.Success);
+        Assert.Equal(ErrorKind.Validation, wrongBrowser.ErrorKind);
+        Assert.Single(h.Limiter.Observed);
+        Assert.Equal(1, await h.Db.OtpChallenges.CountAsync());
+
+        var resend = await h.Service.ResendOtpAsync(first.Value.ChallengeId, binding, "127.0.0.1", "corr-3");
+        Assert.True(resend.Success);
+
+        var staleChallenge = await h.Service.ResendOtpAsync(first.Value.ChallengeId, binding, "127.0.0.1", "corr-4");
+        Assert.False(staleChallenge.Success);
+        Assert.Equal(ErrorKind.Validation, staleChallenge.ErrorKind);
+        Assert.Equal(2, await h.Db.OtpChallenges.CountAsync());
+    }
+
+    [Fact]
+    public async Task ResendOtp_ThrottledRequestKeepsCurrentChallengeActive()
+    {
+        await using var h = new Harness();
+        const string binding = "binding-token-abcdefghijklmnop";
+        var request = await h.Service.RequestOtpAsync("+12025550101", "127.0.0.1", binding, "corr-1");
+        h.Limiter.ForcedDecision = new RateLimitDecision(false, 37, "PHONE");
+
+        var resend = await h.Service.ResendOtpAsync(request.Value!.ChallengeId, binding, "127.0.0.1", "corr-2");
+
+        Assert.False(resend.Success);
+        Assert.Equal(ErrorKind.TooManyRequests, resend.ErrorKind);
+        Assert.Equal(37, resend.RetryAfterSeconds);
+        Assert.Equal(1, await h.Db.OtpChallenges.CountAsync());
+        var current = await h.Db.OtpChallenges.AsNoTracking().SingleAsync();
+        Assert.Null(current.RevokedUtc);
+        Assert.Null(current.ConsumedUtc);
+    }
+
+    [Fact]
     public async Task RateLimiter_Throttled_Returns429WithRetryAfter_NoOtpCreated()
     {
         await using var h = new Harness();

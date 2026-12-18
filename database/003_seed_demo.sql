@@ -2,6 +2,15 @@
 -- DealerTrack - idempotent fictitious demo data.
 -- Inserts only missing rows keyed by unique business codes. Never overwrites existing rows.
 
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET QUOTED_IDENTIFIER ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 

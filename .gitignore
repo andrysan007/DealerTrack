@@ -24,6 +24,7 @@ secrets.json
 *.p12
 *.key
 *.pem
+*.crt
 hmac-keys.json
 dev-keys/
 

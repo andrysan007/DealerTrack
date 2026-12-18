@@ -2,46 +2,59 @@
 @{
     ViewData["Title"] = "Masuk";
 }
-<div class="auth-card card">
-    <div class="eyebrow">Akses workspace</div>
-    <h1>Masuk ke DealerTrack</h1>
-    <p>Gunakan nomor HP demo dan kode OTP simulasi. Tidak ada password pada aplikasi ini.</p>
-    <partial name="_ValidationSummary" model="@(new ValidationSummaryModel { Message = Model.ErrorMessage, FieldErrors = Model.FieldErrors })" />
-    <form method="post" action="/auth/otp/request" class="form">
-        @Html.AntiForgeryToken()
-        <div class="field">
-            <label for="phone">Nomor HP demo</label>
-            <input id="phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required value="@Model.Phone" placeholder="+12025550101" aria-describedby="phone-help" />
-            <p id="phone-help" class="help">Data fiktif untuk latihan lokal. Tidak ada SMS nyata yang dikirim.</p>
+<div class="login-layout">
+    <section class="login-hero" aria-labelledby="login-intro-title">
+        <div class="sim-badge">LINGKUNGAN LATIHAN</div>
+        <h1 id="login-intro-title">Pemesanan dealer, lebih mudah dipantau.</h1>
+        <p>Kelola pesanan dan ikuti status pengiriman simulasi dari satu workspace.</p>
+        <ul class="hero-points">
+            <li>Katalog produk aktif dan pemesanan multi-item</li>
+            <li>Proses penjualan hingga fulfillment gudang</li>
+            <li>Riwayat dan tracking sesuai peran akun</li>
+        </ul>
+    </section>
+    <section class="login-panel" aria-labelledby="login-title">
+        <div class="auth-card card">
+            <div class="eyebrow">Akses workspace</div>
+            <h2 id="login-title">Masuk ke DealerTrack</h2>
+            <p>Gunakan nomor HP demo dan kode OTP simulasi. Tidak ada password pada aplikasi ini.</p>
+            <partial name="_ValidationSummary" model="@(new ValidationSummaryModel { Message = Model.ErrorMessage, FieldErrors = Model.FieldErrors })" />
+            <form method="post" action="/auth/otp/request" class="form">
+                @Html.AntiForgeryToken()
+                <div class="field">
+                    <label for="phone">Nomor HP demo</label>
+                    <input id="phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required value="@Model.Phone" placeholder="+12025550101" aria-describedby="phone-help" />
+                    <p id="phone-help" class="help">Data fiktif untuk latihan lokal. Tidak ada SMS nyata yang dikirim.</p>
+                </div>
+                <button type="submit" class="btn btn-primary">Minta Kode OTP</button>
+            </form>
+            <details class="demo-accounts">
+                <summary>Akun demo untuk pengujian</summary>
+                <div class="table-scroll glossary-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Nomor HP</th>
+                                <th scope="col">Akun</th>
+                                <th scope="col">Peran</th>
+                                <th scope="col">Dealer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>+12025550101</td><td>Dealer A</td><td>DEALER</td><td>Aurora Simulasi</td></tr>
+                            <tr><td>+12025550102</td><td>Dealer B</td><td>DEALER</td><td>Bintang Simulasi</td></tr>
+                            <tr><td>+12025550103</td><td>Sales A</td><td>SALES_ADMIN</td><td>—</td></tr>
+                            <tr><td>+12025550104</td><td>Sales B</td><td>SALES_ADMIN</td><td>—</td></tr>
+                            <tr><td>+12025550105</td><td>Gudang A</td><td>WAREHOUSE</td><td>—</td></tr>
+                            <tr><td>+12025550106</td><td>Gudang B</td><td>WAREHOUSE</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            <div class="notice">
+                <strong>Simulasi OTP · Local Development</strong><br />
+                Kode OTP 6 digit hanya ditampilkan pada respons permintaan kode di browser ini dan berlaku 120 detik.
+            </div>
         </div>
-        <button type="submit" class="btn btn-primary">Minta Kode OTP</button>
-    </form>
-    <div class="notice">
-        <strong>Glosarium akun demo (wajib pilih salah satu nomor):</strong>
-        <div class="table-scroll glossary-table">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nomor HP</th>
-                        <th>Akun</th>
-                        <th>Peran</th>
-                        <th>Dealer</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>+12025550101</td><td>Dealer A</td><td>DEALER</td><td>Aurora Simulasi</td></tr>
-                    <tr><td>+12025550102</td><td>Dealer B</td><td>DEALER</td><td>Bintang Simulasi</td></tr>
-                    <tr><td>+12025550103</td><td>Sales A</td><td>SALES_ADMIN</td><td>—</td></tr>
-                    <tr><td>+12025550104</td><td>Sales B</td><td>SALES_ADMIN</td><td>—</td></tr>
-                    <tr><td>+12025550105</td><td>Gudang A</td><td>WAREHOUSE</td><td>—</td></tr>
-                    <tr><td>+12025550106</td><td>Gudang B</td><td>WAREHOUSE</td><td>—</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <br />Nomor lain akan mendapat panel OTP simulasi, tetapi tidak dapat masuk.
-    </div>
-    <div class="notice">
-        <strong>Simulasi OTP · Local Development</strong><br />
-        Kode OTP 6 digit hanya ditampilkan pada respons permintaan kode di browser ini dan berlaku 120 detik.
-    </div>
+    </section>
 </div>

@@ -10,11 +10,7 @@
     }
 }
 <aside id="app-sidebar" class="sidebar" aria-label="Navigasi utama">
-    <div class="brand">
-        <span class="logo" aria-hidden="true">DT</span>
-        <span>DealerTrack</span>
-    </div>
-    <div class="sub">Workspace latihan</div>
+    <div class="sub">Menu @User.GetRoleLabel()</div>
     <nav aria-label="Menu @User.GetRoleLabel()">
         @if (role == UserRole.Dealer)
         {
@@ -35,5 +31,5 @@
             <a class="@NavClass("/warehouse/shipments")" href="/warehouse/shipments">Status Pengiriman</a>
         }
     </nav>
-    <div class="side-note">Secure SDLC · Kelompok 2<br />Environment: Local Development</div>
+    <div class="side-note">MODE SIMULASI<br />Data latihan fiktif · Local Development</div>
 </aside>

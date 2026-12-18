@@ -2,6 +2,15 @@
 -- DealerTrack - unique indexes, foreign keys, check constraints, and secondary indexes.
 -- Idempotent. Run after 001_schema.sql. Aborts on mismatch; never drops objects.
 
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET QUOTED_IDENTIFIER ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 

@@ -18,6 +18,11 @@ public sealed class OtpVerifyFormModel
     public string? Code { get; set; }
 }
 
+public sealed class OtpResendFormModel
+{
+    public Guid ChallengeId { get; set; }
+}
+
 public sealed class OtpChallengeViewModel
 {
     public Guid ChallengeId { get; set; }

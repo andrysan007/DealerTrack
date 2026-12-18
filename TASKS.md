@@ -17,7 +17,11 @@ Semua task awal TODO. Urutan adalah dependensi, bukan estimasi waktu. Setiap tas
 | T11 | SAST baseline, triage, remediation, rescan | T00..T09 | Actual scan artifacts, all findings disposition |
 | T12 | Deployment local, backup/rollback, release gate | T10,T11 | Docs complete, reviewer decision, no open blocker |
 | T13 | Presentasi, repository, ZIP final | T12 | Repo link/commit, presentation evidence, sanitized ZIP |
+| T14 | Docker local demo packaging | T01,T02 | .NET 10 image + SQL Server Compose; web HTTPS loopback; database isolated to Compose demo container; Docker runtime validation |
+| T15 | Menetapkan baseline UI prototype | T05 | Dokumen UI/UX mengacu prototype terbaru; layout Razor selaras secara visual; perilaku tetap mengikuti PRD; responsive light/dark diperiksa |
+| T16 | Menambahkan pengiriman ulang OTP | T03 | POST antiforgery resend; terikat challenge dan browser peminta; tunduk cooldown/rate limit; test berhasil, binding salah, replay, dan throttling |
+| T17 | Mengotomatisasi setup Compose lokal | T14 | Satu `docker compose up -d` membangun dan memulai stack demo; secrets/certificate dari bootstrap container; DB disposable diinisialisasi; web HTTPS loopback |
 
 Parallel: T01/T02 after scaffold; UI shell can begin early on mockup. Coordinate shared contracts and migrations before merging. Developer owns changes, support reviews evidence independently.
 
-Status aktual 2026-12-18T03:03Z (detail di `PROGRESS.md`): T00–T09 source/script sudah diimplementasikan dan automated build/unit/integration(InMemory) lulus (unit 96/96; integration 31 PASS + 1 SKIP SQL/32); auto-init DB + dev key store khusus Development sudah ditambahkan dan satu local Development runtime smoke PASS; T10 automated harness + smoke baru (SQL integration gate & UAT manusia NOT RUN); T11 BLOCKED (Semgrep/Gitleaks/CodeQL tidak terpasang, hanya SCA/analyzer/grep parsial); T12 HOLD (SQL gate tests, UAT, backup/restore, release gate belum lengkap); T13 NOT STARTED (bukan Git repo, belum ada commit/push/ZIP).
+Status aktual 2026-12-18 (detail di `PROGRESS.md`): T00–T09 source/script sudah diimplementasikan dan automated build/unit/integration(InMemory) lulus (unit 99/99; integration 32 PASS + 1 SKIP SQL/33); T10 SQL integration gate & UAT manusia NOT RUN; T11 BLOCKED (Semgrep/Gitleaks/CodeQL tidak terpasang); T12 HOLD; T13 NOT STARTED; T14 PARTIAL; T15 PASS; T16 PASS; T17 PARTIAL (Compose bootstrap dan konfigurasi disiapkan; runtime laptop target belum diverifikasi).

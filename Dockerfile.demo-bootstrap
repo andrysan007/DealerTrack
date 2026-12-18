@@ -1,0 +1,7 @@
+FROM alpine:3.21
+
+RUN apk add --no-cache openssl
+COPY scripts/docker/bootstrap-demo.sh /usr/local/bin/bootstrap-demo.sh
+RUN chmod 0555 /usr/local/bin/bootstrap-demo.sh
+
+ENTRYPOINT ["/usr/local/bin/bootstrap-demo.sh"]

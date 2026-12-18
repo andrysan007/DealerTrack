@@ -5,6 +5,7 @@ HTML-first same-origin. All POST form encoded + antiforgery (including anonymous
 |---|---|---|
 | GET /auth/login | anonymous | login view; unavailable 404 when sim off |
 | POST /auth/otp/request | anonymous local sim only | Phone; challenge ID and OTP in response view, no-store |
+| POST /auth/otp/resend | anonymous local sim only | ChallengeId; current browser binding cookie; fresh challenge and OTP only in no-store response; same request rate limits/cooldown |
 | POST /auth/otp/verify | anonymous local sim only | ChallengeId, Code; binding cookie; success auth cookie -> dashboard; generic invalid 400 |
 | POST /auth/logout | authenticated | revoke session, clear cookie, redirect login |
 | GET /dashboard | all roles | scoped aggregates |
@@ -27,7 +28,7 @@ HTML-first same-origin. All POST form encoded + antiforgery (including anonymous
 | POST /warehouse/orders/{id:long}/deliver | WAREHOUSE | RowVersion |
 
 ## Response semantics
-401 for unauthenticated protected request (browser GET may redirect to login); 403 authenticated wrong role; 404 missing/scoped-out object and disabled simulation; 400 validation/antiforgery/invalid OTP; 409 stale rowversion, duplicate tracking, mismatched idempotency or invalid transition; 429 throttle with Retry-After; 500 generic error + correlation ID. No stack/SQL/secret in response. Do not disclose foreign object existence. Safe local return URL only. Auth responses, dealer/order views and all protected pages `Cache-Control: no-store`. Verify request binds browser challenge token server-side, not just ChallengeId.
+401 for unauthenticated protected request (browser GET may redirect to login); 403 authenticated wrong role; 404 missing/scoped-out object and disabled simulation; 400 validation/antiforgery/invalid OTP or invalid resend challenge; 409 stale rowversion, duplicate tracking, mismatched idempotency or invalid transition; 429 throttle with Retry-After; 500 generic error + correlation ID. No stack/SQL/secret in response. Do not disclose foreign object existence. Safe local return URL only. Auth responses, dealer/order views and all protected pages `Cache-Control: no-store`. Verify and resend requests bind browser challenge token server-side, not just ChallengeId; a resend revokes its previous active challenge only after rate limiting succeeds.
 
 ## Validation
 q <=100, valid status enum, date range start <= end, page>=1, pageSize<=100, cap page offset; form request body <=128KB for application forms (validate antiforgery overhead); max item rows 20; qty integer 1..999; reject reason 5..300; tracking normalized uppercase ASCII pattern `^SIM-[A-Z0-9]{6,20}$`. Validate all on server. Explicit allowlist sorting. Use server UTC and user-facing WIB. Request DTO rejects or ignores unexpected fields but never maps to protected state. Test overposting.

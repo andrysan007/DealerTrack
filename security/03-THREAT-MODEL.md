@@ -63,7 +63,7 @@ Likelihood L and Impact I: 1 low, 2 medium, 3 high; score L*I, 1-2 low, 3-4 medi
 
 | Threat | STRIDE | Boundary / scenario | Initial LxI | Controls / requirements | Test | Target residual |
 |---|---|---|---|---|---|---|
-| TH-01 | S/I | TB1/2 OTP replay, brute force, panel exposed | 3x3=9 | SEC-01..05 | ST-01..10 | 1x3=3 |
+| TH-01 | S/I | TB1/2 OTP replay/brute force, resend from another browser, or panel exposed | 3x3=9 | SEC-01..05 | ST-01..10 | 1x3=3 |
 | TH-02 | S/E | TB1/2 session fixation, stolen cookie, disabled user | 2x3=6 | SEC-06,15 | ST-11,12,26 | 1x3=3 |
 | TH-03 | I/E | TB1/2 dealer A accesses B order by ID or tampered filters | 3x3=9 | SEC-07,08,12 | ST-13..16 | 1x3=3 |
 | TH-04 | T/E | TB1/2 user skips business stage or mass assigns role/status | 3x3=9 | SEC-07,12,13 | ST-14,20,21 | 1x3=3 |

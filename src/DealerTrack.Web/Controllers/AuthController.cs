@@ -91,6 +91,64 @@ public sealed class AuthController : Controller
     }
 
     [AllowAnonymous]
+    [HttpPost("/auth/otp/resend")]
+    public async Task<IActionResult> ResendOtp([FromForm] OtpResendFormModel form, CancellationToken cancellationToken)
+    {
+        if (!_simulation.Enabled)
+        {
+            return NotFound();
+        }
+
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return this.SeeOther("/dashboard");
+        }
+
+        Response.Headers.CacheControl = "no-store";
+        Response.Headers.Pragma = "no-cache";
+        var bindingToken = Request.Cookies[SessionPrincipal.ChallengeCookieName];
+        var result = await _authService.ResendOtpAsync(
+            form.ChallengeId,
+            bindingToken,
+            RemoteIp(),
+            HttpContext.GetCorrelationId(),
+            cancellationToken);
+
+        if (!result.Success)
+        {
+            if (result.ErrorKind == ErrorKind.TooManyRequests)
+            {
+                SetRetryAfter(result.RetryAfterSeconds);
+                Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            }
+            else if (result.ErrorKind == ErrorKind.Unavailable)
+            {
+                SetRetryAfter(30);
+                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+            }
+            else
+            {
+                Response.StatusCode = StatusCodes.Status400BadRequest;
+            }
+
+            return View("OtpChallenge", new OtpChallengeViewModel
+            {
+                ChallengeId = form.ChallengeId,
+                ErrorMessage = result.Message
+            });
+        }
+
+        var payload = result.Value!;
+        return View("OtpChallenge", new OtpChallengeViewModel
+        {
+            ChallengeId = payload.ChallengeId,
+            PhoneMasked = payload.PhoneMasked,
+            Code = payload.Code,
+            ExpiresUtc = payload.ExpiresUtc
+        });
+    }
+
+    [AllowAnonymous]
     [HttpPost("/auth/otp/verify")]
     public async Task<IActionResult> VerifyOtp([FromForm] OtpVerifyFormModel form, CancellationToken cancellationToken)
     {

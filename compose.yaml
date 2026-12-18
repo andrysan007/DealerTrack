@@ -1,0 +1,85 @@
+services:
+  bootstrap:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo-bootstrap
+    volumes:
+      - demo_secrets:/run/demo-secrets
+    tmpfs:
+      - /tmp
+    restart: "no"
+
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - |
+        export MSSQL_SA_PASSWORD="$$(cat /run/demo-secrets/MSSQL_SA_PASSWORD)"
+        exec /opt/mssql/bin/sqlservr
+    ports:
+      - "127.0.0.1:14331:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+      - demo_secrets:/run/demo-secrets:ro
+    group_add:
+      - "2000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$(cat /run/demo-secrets/MSSQL_SA_PASSWORD)" -C -Q "SELECT 1" -b >/dev/null 2>&1
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  database-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      database:
+        condition: service_healthy
+    entrypoint:
+      - /bin/bash
+      - /docker-init/initialize-demo-database.sh
+    volumes:
+      - demo_secrets:/run/demo-secrets:ro
+      - ./database:/database:ro
+      - ./scripts/docker/initialize-demo-database.sh:/docker-init/initialize-demo-database.sh:ro
+    group_add:
+      - "2000"
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    depends_on:
+      database-init:
+        condition: service_completed_successfully
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: https://127.0.0.1:7243
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /run/demo-secrets/localhost.pfx
+      Simulation__Enabled: "true"
+      Database__AutoInitialize: "false"
+      DataProtection__KeysPath: /home/app/.local/share/DealerTrack/DataProtection-Keys
+    entrypoint: ["/bin/sh", "/usr/local/bin/dealertrack-entrypoint.sh"]
+    volumes:
+      - app_state:/home/app/.local/share/DealerTrack
+      - demo_secrets:/run/demo-secrets:ro
+    group_add:
+      - "2000"
+    restart: unless-stopped
+
+volumes:
+  app_state:
+  demo_secrets:
+  sql_data:

@@ -2,6 +2,8 @@
 
 Aplikasi demo lokal Kelompok 2 (ASP.NET Core MVC 10, EF Core 10, SQL Server/LocalDB) untuk pemesanan dealer dan pelacakan pengiriman. Seluruh data adalah fiktif; tidak ada SMS nyata, pembayaran, atau integrasi kurir.
 
+Dokumentasi proyek lengkap: [DOKUMENTASI-FINAL.md](DOKUMENTASI-FINAL.md).
+
 ## Menjalankan aplikasi lokal (demo Development)
 
 Prasyarat: .NET SDK 10 dan SQL Server LocalDB (`(localdb)\MSSQLLocalDB`) tersedia. Pada mesin ini SDK 10.0.404, runtime 10.0.15, dan LocalDB sudah tersedia.
@@ -18,20 +20,25 @@ Profil launch `https-local` (`Properties\launchSettings.json`) hanya untuk Devel
 
 Buka `https://localhost:7243/auth/login` (atau ikuti URL pada log), masukkan salah satu nomor HP fiktif dari `docs/06-DEMO-ACCOUNTS.md`, lalu gunakan panel OTP simulasi 6 digit yang hanya tampil di respons browser tersebut (berlaku 120 detik). Matikan server dan jangan aktifkan simulasi di luar latihan lokal.
 
+Untuk menjalankan demo Docker lokal, dari root repo jalankan `docker compose up -d`. Compose menyiapkan stack demo, sertifikat HTTPS self-signed, dan database dalam container khusus; browser dapat menampilkan peringatan sertifikat. HTTPS tetap aktif. Lihat [panduan Docker](docs/08-DEPLOYMENT-GIT.md); host networking harus aktif.
+
 Catatan keamanan:
 - Environment non-Development tetap **wajib** menjalankan `database/001`–`004` manual sebagai DB owner dengan principal runtime least privilege (`database/README.md`, `docs/08-DEPLOYMENT-GIT.md`); `Database:AutoInitialize=true` ditolak saat boot di luar Development.
 - Bila ingin mengatur connection string/HMAC key sendiri via `dotnet user-secrets`, lihat `docs/08-DEPLOYMENT-GIT.md`. Jangan commit secret, connection string asli, OTP, cookie, atau key ke repo.
 - Database `DealerTrack_Training` bekas smoke test berisi data seed/demo fiktif; aman untuk latihan lokal, bukan untuk data nyata.
 
-## Status aktual (2026-12-18T03:18Z)
+## Status aktual (2026-12-18T07:08Z)
 
 Source aplikasi MVP (Domain, Application, Infrastructure, Web MVC), script database, dan automated tests tersedia. Hasil nyata:
 - `dotnet build DealerTrack.slnx --nologo -v q`: PASS (0 warning, 0 error).
-- Unit tests: 96 PASS.
-- Integration tests (`WebApplicationFactory` + InMemory): 31 PASS, 1 SKIPPED, total 32; skip = SQL Server disposable integration test (`DEALERTRACK_TEST_CONNECTION` tidak diset).
+- Unit tests: 99 PASS.
+- Integration tests (`WebApplicationFactory` + InMemory): 32 PASS, 1 SKIPPED, total 33; skip = SQL Server disposable integration test (`DEALERTRACK_TEST_CONNECTION` tidak diset).
 - Local Development smoke (`dotnet run`, LocalDB, `Database:AutoInitialize=true`, simulasi OTP aktif): PASS untuk satu alur login OTP -> `/dashboard`; DB `DealerTrack_Training` terbuat dan script `001`–`004` diterapkan; raw OTP tidak ada di log. Bukti: `evidence/runtime/no-git/summary.md`.
 - SCA NuGet (`--vulnerable --include-transitive`): 6 project tidak melaporkan paket rentan pada feed saat scan.
 - Analyzer build: exit 0, 110 warning style/naming/localization/logging (tidak disuppress), 0 error; targeted grep 0 hit.
+- Docker image berhasil dibangun setelah retry NuGet. Pada stack demo, SQL Server sehat; `database-init` melewati pembuatan filtered index tetapi gagal pada seed INSERT (`Msg 1934`, `QUOTED_IDENTIFIER` OFF). Script 002 dan 003 kini menetapkan opsi SET yang dibutuhkan; target perlu menjalankan ulang init dengan kedua file terbaru. Web/host networking dan trust sertifikat browser belum diverifikasi.
+- Baseline UI visual telah dialihkan dari `mockup.html` ke prototype terbaru dan diterapkan pada shared layout/login Razor. Browser check di 360px dan light/dark berhasil; detail baseline dan batas fitur tercatat di `docs/04-UIUX.md`.
+- Pengiriman ulang OTP tersedia melalui POST antiforgery, terikat challenge dan cookie browser, memakai request rate limiter yang sama; resend dan penolakan challenge lama/browser lain tervalidasi di unit dan TestServer.
 - Belum dijalankan/BLOCKED: Semgrep/Gitleaks/CodeQL (tidak terpasang), SQL Server integration/concurrency/rollback/least-privilege tests pada DB disposable, UAT manusia, manual browser/HTTPS header-cookie-XSS checks, backup/restore, Git commit/push dan ZIP final. Status release gate: **HOLD** (lihat `security/07-RELEASE-GATE.md`).
 
 ## Peta file

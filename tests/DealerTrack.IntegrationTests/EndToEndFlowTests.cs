@@ -125,6 +125,73 @@ public sealed class EndToEndFlowTests : IDisposable
     }
 
     [Fact]
+    public async Task OtpResend_IsAntiforgeryProtectedAndBoundToTheRequestingBrowser()
+    {
+        using var owner = _factory.CreateHttpsClient();
+        var login = await owner.GetAsync("/auth/login");
+        var loginHtml = await login.Content.ReadAsStringAsync();
+        var request = await HttpTestHelpers.PostFormAsync(owner, "/auth/otp/request", new Dictionary<string, string>
+        {
+            ["Phone"] = "+12025550101"
+        }, HttpTestHelpers.ExtractAntiforgery(loginHtml));
+        Assert.Equal(HttpStatusCode.OK, request.StatusCode);
+        var firstHtml = await request.Content.ReadAsStringAsync();
+        var firstChallengeId = HttpTestHelpers.ExtractInputValue(firstHtml, "ChallengeId");
+        var firstCode = HttpTestHelpers.ExtractOtpCode(firstHtml);
+        var firstToken = HttpTestHelpers.ExtractAntiforgery(firstHtml);
+        Assert.Contains("action=\"/auth/otp/resend\"", firstHtml);
+        Assert.Contains("Kirim ulang kode", firstHtml);
+
+        using var noAntiforgery = await owner.PostAsync(
+            "/auth/otp/resend",
+            new FormUrlEncodedContent(new Dictionary<string, string> { ["ChallengeId"] = firstChallengeId }));
+        Assert.Equal(HttpStatusCode.BadRequest, noAntiforgery.StatusCode);
+
+        var resend = await HttpTestHelpers.PostFormAsync(owner, "/auth/otp/resend", new Dictionary<string, string>
+        {
+            ["ChallengeId"] = firstChallengeId
+        }, firstToken);
+        Assert.Equal(HttpStatusCode.OK, resend.StatusCode);
+        Assert.Contains("no-store", resend.Headers.CacheControl?.ToString());
+        var resentHtml = await resend.Content.ReadAsStringAsync();
+        var resentChallengeId = HttpTestHelpers.ExtractInputValue(resentHtml, "ChallengeId");
+        var resentCode = HttpTestHelpers.ExtractOtpCode(resentHtml);
+        var resentToken = HttpTestHelpers.ExtractAntiforgery(resentHtml);
+        Assert.NotEqual(firstChallengeId, resentChallengeId);
+        Assert.Matches("^[0-9]{6}$", resentCode);
+
+        using var otherBrowser = _factory.CreateHttpsClient();
+        var otherLogin = await otherBrowser.GetAsync("/auth/login");
+        var foreignResend = await HttpTestHelpers.PostFormAsync(
+            otherBrowser,
+            "/auth/otp/resend",
+            new Dictionary<string, string> { ["ChallengeId"] = HttpTestHelpers.ExtractInputValue(resentHtml, "ChallengeId") },
+            HttpTestHelpers.ExtractAntiforgery(await otherLogin.Content.ReadAsStringAsync()));
+        Assert.Equal(HttpStatusCode.BadRequest, foreignResend.StatusCode);
+        Assert.Contains("no-store", foreignResend.Headers.CacheControl?.ToString());
+        var foreignHtml = await foreignResend.Content.ReadAsStringAsync();
+        Assert.DoesNotContain("class=\"otp-code\"", foreignHtml, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Kode verifikasi tidak valid atau sudah kedaluwarsa", foreignHtml);
+
+        var staleVerify = await HttpTestHelpers.PostFormAsync(owner, "/auth/otp/verify", new Dictionary<string, string>
+        {
+            ["ChallengeId"] = firstChallengeId,
+            ["Code"] = firstCode
+        }, resentToken);
+        Assert.Equal(HttpStatusCode.BadRequest, staleVerify.StatusCode);
+        var staleHtml = await staleVerify.Content.ReadAsStringAsync();
+        Assert.Contains("Kode verifikasi tidak valid atau sudah kedaluwarsa", staleHtml);
+
+        var verifyResent = await HttpTestHelpers.PostFormAsync(owner, "/auth/otp/verify", new Dictionary<string, string>
+        {
+            ["ChallengeId"] = resentChallengeId,
+            ["Code"] = resentCode
+        }, HttpTestHelpers.ExtractAntiforgery(staleHtml));
+        Assert.Equal(HttpStatusCode.SeeOther, verifyResent.StatusCode);
+        Assert.Equal("/dashboard", verifyResent.Headers.Location?.ToString());
+    }
+
+    [Fact]
     public async Task Overposting_AndOrderOwnership_AreEnforced_OnDealerRoutes()
     {
         using var dealerA = _factory.CreateHttpsClient();

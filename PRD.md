@@ -1,5 +1,5 @@
 # PRD | DealerTrack
-Versi 1.0 | Blueprint, belum diimplementasikan | 18 Desember 2026
+Versi 1.0 | Baseline scope dan acceptance; status implementasi aktual ada di [PROGRESS.md](./PROGRESS.md) | 18 Desember 2026
 
 ## 1. Tujuan dan sumber
 Brief `reference/Brief_Kelompok_2.pdf`, halaman 2-4: dealer membuat order produk simulasi, admin memproses, gudang memenuhi dan mengirim, dealer melihat history. Login nomor HP + OTP simulasi, minimum dua akun per role. Dokumen ini menambahkan keputusan desain untuk implementasi; bukan ketentuan tambahan dari instruktur.
@@ -40,4 +40,4 @@ In scope: login/logout OTP, katalog aktif, order multi-item, dashboard role, daf
 | NFR-05 | Build reproducible, testable, migration manual, rollback demo terdokumentasi |
 
 ## 6. Deliverables
-Aplikasi MVP, application tier, security requirements, DFD/STRIDE, security test plan + evidence, UAT, initial SAST/triage/fix/rescan, ringkasan rilis/residual risk, presentasi, repo Git, ZIP untuk CyberAcademy. Traceability di `security/08-TRACEABILITY.md`. Semua hasil masih NOT RUN sampai dieksekusi.
+Aplikasi MVP, application tier, security requirements, DFD/STRIDE, security test plan + evidence, UAT, initial SAST/triage/fix/rescan, ringkasan rilis/residual risk, presentasi, repo Git, ZIP untuk CyberAcademy. Traceability ada di `security/08-TRACEABILITY.md`. Hasil implementasi dan validasi dicatat di `PROGRESS.md` serta evidence; keputusan kesiapan rilis tetap mengikuti `security/07-RELEASE-GATE.md`.

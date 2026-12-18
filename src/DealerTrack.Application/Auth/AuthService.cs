@@ -41,12 +41,58 @@ public sealed class AuthService
         _logger = logger;
     }
 
-    public async Task<OperationResult<OtpRequestResult>> RequestOtpAsync(
+    public Task<OperationResult<OtpRequestResult>> RequestOtpAsync(
         string? phoneInput,
         string? ipAddress,
         string bindingToken,
         string correlationId,
+        CancellationToken cancellationToken = default) =>
+        RequestOtpCoreAsync(phoneInput, ipAddress, bindingToken, correlationId, expectedChallengeId: null, cancellationToken);
+
+    public async Task<OperationResult<OtpRequestResult>> ResendOtpAsync(
+        Guid challengeId,
+        string? bindingToken,
+        string? ipAddress,
+        string correlationId,
         CancellationToken cancellationToken = default)
+    {
+        if (challengeId == Guid.Empty
+            || string.IsNullOrWhiteSpace(bindingToken)
+            || bindingToken.Length > 256)
+        {
+            return OperationResult<OtpRequestResult>.Fail(ErrorKind.Validation, InputValidation.GenericOtpFailure);
+        }
+
+        var challenge = await _db.OtpChallenges
+            .AsNoTracking()
+            .Where(c => c.ChallengeId == challengeId)
+            .Select(c => new { c.Phone, c.BindingHash, c.ConsumedUtc, c.RevokedUtc })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (challenge is null
+            || challenge.ConsumedUtc is not null
+            || challenge.RevokedUtc is not null
+            || !_crypto.FixedTimeEquals(challenge.BindingHash, _crypto.ComputeBindingHash(bindingToken)))
+        {
+            return OperationResult<OtpRequestResult>.Fail(ErrorKind.Validation, InputValidation.GenericOtpFailure);
+        }
+
+        return await RequestOtpCoreAsync(
+            challenge.Phone,
+            ipAddress,
+            bindingToken,
+            correlationId,
+            challengeId,
+            cancellationToken);
+    }
+
+    private async Task<OperationResult<OtpRequestResult>> RequestOtpCoreAsync(
+        string? phoneInput,
+        string? ipAddress,
+        string bindingToken,
+        string correlationId,
+        Guid? expectedChallengeId,
+        CancellationToken cancellationToken)
     {
         var now = UtcNow();
         var phone = PhoneNormalizer.Normalize(phoneInput);
@@ -94,6 +140,23 @@ public sealed class AuthService
         var expiresUtc = now.AddSeconds(BusinessLimits.OtpValiditySeconds);
 
         await using var transaction = await _db.BeginTransactionAsync(cancellationToken);
+
+        if (expectedChallengeId is Guid expectedId)
+        {
+            var expectedChallenge = await _db.OtpChallenges
+                .FirstOrDefaultAsync(c => c.ChallengeId == expectedId, cancellationToken);
+            var expectedBinding = _crypto.ComputeBindingHash(bindingToken);
+            if (expectedChallenge is null
+                || expectedChallenge.Phone != phone
+                || expectedChallenge.ConsumedUtc is not null
+                || expectedChallenge.RevokedUtc is not null
+                || !_crypto.FixedTimeEquals(expectedChallenge.BindingHash, expectedBinding))
+            {
+                await transaction.RollbackAsync(cancellationToken);
+                _db.ChangeTracker.Clear();
+                return OperationResult<OtpRequestResult>.Fail(ErrorKind.Validation, InputValidation.GenericOtpFailure);
+            }
+        }
 
         // Challenge terbaru untuk browser + nomor yang sama menggantikan challenge lama.
         var activeForPhone = await _db.OtpChallenges
